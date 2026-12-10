@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="Olist Retention Analysis: why 97 of every 100 shoppers never buy again. 3.0% of customers buy a second time; late orders get 16 times the odds of a 1–2 star review; a checkout model flags 28% of late orders." width="100%">
+  <img src="docs/assets/banner.svg" alt="Olist Retention Analysis: why 98 of every 100 shoppers never buy again. 2.1% of customers buy again a day or more later; judged after the parcel arrives, late orders get 3.5 times the odds of a 1–2 star review; a checkout model flags 28% of late orders." width="100%">
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 
 ## The question
 
-Only **3 in 100** customers on this marketplace ever place a second order. The obvious suspect is
+Only about **2 in 100** customers on this marketplace ever come back for a second order. The obvious suspect is
 delivery: parcels that arrive late, angry reviews, customers who leave for good. This project puts
 that suspicion on trial. Is bad delivery driving customers away? Which states, months and sellers
 do the damage? And what should the business fix first?
@@ -28,22 +28,26 @@ do the damage? And what should the business fix first?
 ## What the data says
 
 > **Late delivery breaks the rating, not the relationship.**
-> 62% of late orders get a 1–2 star review, against 9% of orders on time. Yet a late *first* order
-> does not measurably stop a customer from coming back, because almost no one comes back however
-> their first order went. The business needs two separate fixes: a delivery and seller fix to
-> protect ratings, and a retention programme to earn the second order.
+> 62% of late orders get a 1–2 star review, against 9% of orders on time. But three in four late
+> orders are reviewed *before the parcel arrives*, because Olist asks for the review around the
+> promised date. Judged after arrival, a late order still gets a bad review 25% of the time, with
+> 3.5 times the odds. A late *first* order does not measurably stop a customer from coming back,
+> because almost no one comes back however their first order went. The business needs separate
+> fixes: ask for the review after delivery, fix delivery and sellers where they fail, and run a
+> retention programme to earn the second order.
 > The [executive memo](reports/executive_memo.md) sets out both.
 
 ![Late delivery vs bad reviews](reports/figures/02_lateness_vs_bad_review.png)
 
 | Finding | Result |
 |---|---|
-| Repeat customers | **3.0%** of 94,703 customers; **5.7%** of GMV |
+| Repeat customers (another order 24+ hours after the first) | **2.1%** of 94,703 customers; **4.2%** of GMV |
 | Late orders with a 1–2 star review | **62%**, against **9%** for orders on time |
-| Odds of a bad review when late (logistic regression, with controls) | **16×** (95% CI 15.4–17.3) |
-| Effect of a late *first* order on buying again, after controls | not significant (OR 0.85, 95% CI 0.69–1.05, p = 0.13) |
+| Late orders reviewed before the parcel arrived | **74%** (on-time orders: under 1%) |
+| Same comparison, reviews written after arrival only | **25%** against **9%**; odds ratio **3.5** (95% CI 3.1–3.9), with controls |
+| Effect of a late *first* order on buying again, after controls | not significant (OR 0.90, 95% CI 0.70–1.17, p = 0.45) |
 | Late-delivery rate, worst state vs São Paulo | AL **21.5%**, SP **4.5%** |
-| At-risk sellers (38) | late on **16%** of orders; miss the ship-by date on **25%** |
+| At-risk sellers (27) | late on **16%** of orders; miss the ship-by date on **31%** |
 | Late orders caught at checkout by flagging the riskiest 10% (2018 test) | **28%**, with **21%** of flagged orders late (base rate 7.7%) |
 
 ![Monthly GMV and late rate](reports/figures/01_monthly_gmv_and_late_rate.png)

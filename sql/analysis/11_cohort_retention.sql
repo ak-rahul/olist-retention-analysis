@@ -3,6 +3,9 @@
 -- what share bought again 1, 2, 3 ... months later?
 -- Output is long format (cohort_month, months_since_first, retention_pct);
 -- pivot it in Power BI or pandas into the classic triangle.
+-- Orders placed within 24 hours of the first order are part of the first shopping
+-- trip (split checkouts), so they do not count as coming back. Same rule as
+-- dim_customer.is_repeat.
 
 WITH activity AS (
     SELECT DISTINCT
@@ -12,6 +15,8 @@ WITH activity AS (
     FROM fct_orders o
     JOIN dim_customer d USING (customer_unique_id)
     WHERE o.is_valid_sale
+      AND (o.order_purchase_ts = d.first_purchase_ts
+           OR o.order_purchase_ts >= d.first_purchase_ts + INTERVAL 24 HOUR)
 ),
 cohort_size AS (
     SELECT cohort_month, count(DISTINCT customer_unique_id) AS cohort_customers

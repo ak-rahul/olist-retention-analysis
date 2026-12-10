@@ -1,75 +1,91 @@
 table dim_customer
+	lineageTag: 8e4a3026-2b85-4562-b055-aa57473a41bb
 
 	column customer_unique_id
 		dataType: string
+		lineageTag: 3897bb39-d284-4468-b0a0-1f5e7af5cdc6
 		summarizeBy: none
 		sourceColumn: customer_unique_id
 
 	column first_order_id
 		dataType: string
+		lineageTag: f6b5d353-f36c-40d6-ae41-2fc657df1584
 		summarizeBy: none
 		sourceColumn: first_order_id
 
 	column cohort_month
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 9f91b209-f25e-46f5-924d-90cac67b2b92
 		summarizeBy: none
 		sourceColumn: cohort_month
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column customer_state
 		dataType: string
+		lineageTag: 5f92702a-95b7-46bd-bfc0-3e90b5f5d32e
 		summarizeBy: none
 		sourceColumn: customer_state
 
 	column first_order_late
 		dataType: boolean
+		lineageTag: baeb364b-165d-48c8-8ae4-9e96c02ceb00
 		summarizeBy: none
 		sourceColumn: first_order_late
 
 	column first_order_review
 		dataType: int64
 		formatString: #,0
+		lineageTag: f4f7fb09-a394-4387-950b-49f612f06898
 		summarizeBy: none
 		sourceColumn: first_order_review
 
 	column first_order_delivery_days
 		dataType: double
 		formatString: #,0.00
+		lineageTag: dde2c969-51c6-44e5-9fcd-a17313865ea1
 		summarizeBy: sum
 		sourceColumn: first_order_delivery_days
 
 	column first_order_gmv
 		dataType: decimal
 		formatString: #,0.00
+		lineageTag: 27570c36-2f0a-4030-9084-9d5eb4a37eeb
 		summarizeBy: sum
 		sourceColumn: first_order_gmv
 
 	column n_orders
 		dataType: int64
 		formatString: #,0
+		lineageTag: 633beb8e-4b99-4b36-91ca-a60701dfbf95
 		summarizeBy: sum
 		sourceColumn: n_orders
 
 	column lifetime_gmv
 		dataType: decimal
 		formatString: #,0.00
+		lineageTag: 4951e04a-5982-4389-ae6c-c002d7ed74e8
 		summarizeBy: sum
 		sourceColumn: lifetime_gmv
 
 	column first_purchase_ts
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 056c6fbd-05ca-461a-a933-574a66c31a3f
 		summarizeBy: none
 		sourceColumn: first_purchase_ts
 
 	column last_purchase_ts
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 7582d6ba-f76a-40b6-a7fd-ae83fc30fcab
 		summarizeBy: none
 		sourceColumn: last_purchase_ts
 
 	column is_repeat
 		dataType: boolean
+		lineageTag: fe210b0b-b7cc-4fc2-a5ce-acf510e9f397
 		summarizeBy: none
 		sourceColumn: is_repeat
 

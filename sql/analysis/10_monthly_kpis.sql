@@ -2,27 +2,33 @@
 -- Business question: how is the marketplace growing month by month?
 -- KPIs: orders, active customers, GMV, average order value (AOV), new vs returning
 -- customers, month-on-month GMV growth, late-delivery rate, average review.
+-- New = first valid order this month. Returning = an order this month placed 24+ hours
+-- after the customer's first (same rule as dim_customer.is_repeat). A customer who
+-- first bought early in the month and came back later that month is both.
 
 WITH monthly AS (
     SELECT
-        purchase_month,
+        o.purchase_month,
         count(*)                                          AS orders,
-        count(DISTINCT customer_unique_id)                AS active_customers,
-        count(DISTINCT customer_unique_id) FILTER (WHERE customer_order_seq = 1) AS new_customers,
-        sum(gmv)                                          AS gmv,
-        avg(gmv)                                          AS aov,
-        avg(is_late::INTEGER)                             AS late_rate,
-        avg(review_score)                                 AS avg_review
-    FROM fct_orders
-    WHERE is_valid_sale
-    GROUP BY purchase_month
+        count(DISTINCT o.customer_unique_id)              AS active_customers,
+        count(DISTINCT o.customer_unique_id) FILTER (WHERE o.order_id = d.first_order_id) AS new_customers,
+        count(DISTINCT o.customer_unique_id) FILTER (
+            WHERE o.order_purchase_ts >= d.first_purchase_ts + INTERVAL 24 HOUR) AS returning_customers,
+        sum(o.gmv)                                        AS gmv,
+        avg(o.gmv)                                        AS aov,
+        avg(o.is_late::INTEGER)                           AS late_rate,
+        avg(o.review_score)                               AS avg_review
+    FROM fct_orders o
+    JOIN dim_customer d USING (customer_unique_id)
+    WHERE o.is_valid_sale
+    GROUP BY o.purchase_month
 )
 SELECT
     purchase_month,
     orders,
     active_customers,
     new_customers,
-    active_customers - new_customers                                  AS returning_customers,
+    returning_customers,
     round(gmv, 0)                                                     AS gmv,
     round(aov, 2)                                                     AS aov,
     round(100.0 * (gmv / lag(gmv) OVER (ORDER BY purchase_month) - 1), 1) AS gmv_growth_mom_pct,

@@ -1,8 +1,8 @@
-lateness_bucket,orders,share_of_orders_pct,avg_review,bad_review_pct,five_star_pct
-1. 10+ days early,56778,59.42,4.32,8.9,64.1
-2. 5-10 days early,22425,23.47,4.28,9.2,60.8
-3. 0-5 days early,8752,9.16,4.15,11.0,56.2
-4. 0-3 days late,2596,2.72,3.75,19.7,42.8
-5. 3-7 days late,1786,1.87,2.31,61.6,17.8
-6. 7-14 days late,1724,1.8,1.74,78.2,7.9
-7. 14+ days late,1499,1.57,1.71,78.7,7.0
+lateness_bucket,orders,share_of_orders_pct,avg_review,bad_review_pct,five_star_pct,reviewed_before_arrival_pct,orders_reviewed_after_arrival,bad_review_pct_after_arrival,orders_reviewed_before_arrival,bad_review_pct_before_arrival
+1. 10+ days early,56778,59.42,4.32,8.9,64.1,0.2,56664,8.9,114,14.9
+2. 5-10 days early,22425,23.47,4.28,9.2,60.8,0.3,22358,9.2,67,16.4
+3. 0-5 days early,8752,9.16,4.15,11.0,56.2,0.4,8719,11.0,33,24.2
+4. 0-3 days late,2596,2.72,3.75,19.7,42.8,2.2,2540,18.8,56,60.7
+5. 3-7 days late,1786,1.87,2.31,61.6,17.8,83.2,300,28.3,1486,68.3
+6. 7-14 days late,1724,1.8,1.74,78.2,7.9,99.5,9,22.2,1715,78.5
+7. 14+ days late,1499,1.57,1.71,78.7,7.0,100.0,0,,1499,78.7

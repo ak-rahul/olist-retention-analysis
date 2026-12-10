@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="t d">
   <title id="t">Olist Retention Analysis</title>
-  <desc id="d">Olist Retention Analysis: why 97 of every 100 Olist shoppers never buy again. 3.0% of customers buy a second time; late orders get 16 times the odds of a 1–2 star review; a checkout model flags 28% of late orders. A grid of 100 dots with 3 lit, one for each customer who comes back.</desc>
+  <desc id="d">Olist Retention Analysis: why 98 of every 100 Olist shoppers never buy again. 2.1% of customers buy again a day or more later; judged after the parcel arrives, late orders get 3.5 times the odds of a 1–2 star review; a checkout model flags 28% of late orders. A grid of 100 dots with 2 lit, one for each customer who comes back.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0d1b24"/>
@@ -25,45 +25,44 @@
     <rect x="80" y="74" width="28" height="3" rx="1.5" fill="#f4a63a"/>
     <text x="120" y="80" fill="#f4a63a" font-size="14" font-weight="600" letter-spacing="3.5">OLIST MARKETPLACE · BRAZIL · 2017–2018</text>
     <text x="76" y="158" font-family="Georgia, 'Times New Roman', serif" font-size="66"><tspan fill="#f3efe6">Olist Retention </tspan><tspan fill="#f4a63a" font-style="italic">Analysis</tspan></text>
-    <text x="80" y="204" fill="#a9bcc6" font-size="23">Why 97 of every 100 shoppers never buy again,</text>
+    <text x="80" y="204" fill="#a9bcc6" font-size="23">Why 98 of every 100 shoppers never buy again,</text>
     <text x="80" y="234" fill="#a9bcc6" font-size="23">and what late parcels have to do with it.</text>
 
     <!-- three headline numbers -->
     <line x1="80" y1="270" x2="760" y2="270" stroke="#24434f" stroke-width="1"/>
-    <text x="80" y="318" fill="#f3efe6" font-size="34" font-weight="600">3.0%</text>
+    <text x="80" y="318" fill="#f3efe6" font-size="34" font-weight="600">2.1%</text>
     <text x="80" y="342" fill="#7f9daa" font-size="13.5">customers who buy a second time</text>
     <line x1="300" y1="290" x2="300" y2="346" stroke="#24434f" stroke-width="1"/>
-    <text x="324" y="318" fill="#f3efe6" font-size="34" font-weight="600">16×</text>
-    <text x="324" y="342" fill="#7f9daa" font-size="13.5">odds of a 1–2 star review if late</text>
+    <text x="324" y="318" fill="#f3efe6" font-size="34" font-weight="600">3.5×</text>
+    <text x="324" y="342" fill="#7f9daa" font-size="13.5">bad-review odds if late</text>
     <line x1="548" y1="290" x2="548" y2="346" stroke="#24434f" stroke-width="1"/>
     <text x="572" y="318" fill="#f3efe6" font-size="34" font-weight="600">28%</text>
     <text x="572" y="342" fill="#7f9daa" font-size="13.5">late orders flagged at checkout</text>
   </g>
 
-  <!-- 100 customers; 3 come back -->
+  <!-- 100 customers; 2 come back -->
   <g transform="translate(880 58)">
     <g fill="#2a4a56">
       <circle cx="0" cy="0" r="8"/><circle cx="30" cy="0" r="8"/><circle cx="60" cy="0" r="8"/><circle cx="90" cy="0" r="8"/><circle cx="120" cy="0" r="8"/><circle cx="150" cy="0" r="8"/><circle cx="180" cy="0" r="8"/><circle cx="210" cy="0" r="8"/><circle cx="240" cy="0" r="8"/><circle cx="270" cy="0" r="8"/>
       <circle cx="0" cy="30" r="8"/><circle cx="30" cy="30" r="8"/><circle cx="60" cy="30" r="8"/><circle cx="90" cy="30" r="8"/><circle cx="120" cy="30" r="8"/><circle cx="150" cy="30" r="8"/><circle cx="180" cy="30" r="8"/><circle cx="210" cy="30" r="8"/><circle cx="240" cy="30" r="8"/><circle cx="270" cy="30" r="8"/>
       <circle cx="0" cy="60" r="8"/><circle cx="30" cy="60" r="8"/><circle cx="60" cy="60" r="8"/><circle cx="120" cy="60" r="8"/><circle cx="150" cy="60" r="8"/><circle cx="180" cy="60" r="8"/><circle cx="210" cy="60" r="8"/><circle cx="240" cy="60" r="8"/><circle cx="270" cy="60" r="8"/>
       <circle cx="0" cy="90" r="8"/><circle cx="30" cy="90" r="8"/><circle cx="60" cy="90" r="8"/><circle cx="90" cy="90" r="8"/><circle cx="120" cy="90" r="8"/><circle cx="150" cy="90" r="8"/><circle cx="180" cy="90" r="8"/><circle cx="210" cy="90" r="8"/><circle cx="240" cy="90" r="8"/><circle cx="270" cy="90" r="8"/>
-      <circle cx="0" cy="120" r="8"/><circle cx="30" cy="120" r="8"/><circle cx="60" cy="120" r="8"/><circle cx="90" cy="120" r="8"/><circle cx="120" cy="120" r="8"/><circle cx="150" cy="120" r="8"/><circle cx="180" cy="120" r="8"/><circle cx="240" cy="120" r="8"/><circle cx="270" cy="120" r="8"/>
+      <circle cx="0" cy="120" r="8"/><circle cx="30" cy="120" r="8"/><circle cx="60" cy="120" r="8"/><circle cx="90" cy="120" r="8"/><circle cx="120" cy="120" r="8"/><circle cx="150" cy="120" r="8"/><circle cx="180" cy="120" r="8"/><circle cx="210" cy="120" r="8"/><circle cx="240" cy="120" r="8"/><circle cx="270" cy="120" r="8"/>
       <circle cx="0" cy="150" r="8"/><circle cx="30" cy="150" r="8"/><circle cx="60" cy="150" r="8"/><circle cx="90" cy="150" r="8"/><circle cx="120" cy="150" r="8"/><circle cx="150" cy="150" r="8"/><circle cx="180" cy="150" r="8"/><circle cx="210" cy="150" r="8"/><circle cx="240" cy="150" r="8"/><circle cx="270" cy="150" r="8"/>
       <circle cx="0" cy="180" r="8"/><circle cx="30" cy="180" r="8"/><circle cx="60" cy="180" r="8"/><circle cx="90" cy="180" r="8"/><circle cx="120" cy="180" r="8"/><circle cx="150" cy="180" r="8"/><circle cx="180" cy="180" r="8"/><circle cx="210" cy="180" r="8"/><circle cx="240" cy="180" r="8"/><circle cx="270" cy="180" r="8"/>
       <circle cx="0" cy="210" r="8"/><circle cx="60" cy="210" r="8"/><circle cx="90" cy="210" r="8"/><circle cx="120" cy="210" r="8"/><circle cx="150" cy="210" r="8"/><circle cx="180" cy="210" r="8"/><circle cx="210" cy="210" r="8"/><circle cx="240" cy="210" r="8"/><circle cx="270" cy="210" r="8"/>
       <circle cx="0" cy="240" r="8"/><circle cx="30" cy="240" r="8"/><circle cx="60" cy="240" r="8"/><circle cx="90" cy="240" r="8"/><circle cx="120" cy="240" r="8"/><circle cx="150" cy="240" r="8"/><circle cx="180" cy="240" r="8"/><circle cx="210" cy="240" r="8"/><circle cx="240" cy="240" r="8"/><circle cx="270" cy="240" r="8"/>
       <circle cx="0" cy="270" r="8"/><circle cx="30" cy="270" r="8"/><circle cx="60" cy="270" r="8"/><circle cx="90" cy="270" r="8"/><circle cx="120" cy="270" r="8"/><circle cx="150" cy="270" r="8"/><circle cx="180" cy="270" r="8"/><circle cx="210" cy="270" r="8"/><circle cx="240" cy="270" r="8"/><circle cx="270" cy="270" r="8"/>
     </g>
-    <!-- the three who return -->
+    <!-- the two who return -->
     <circle cx="90" cy="60" r="22" fill="url(#glow)"/>
-    <circle cx="210" cy="120" r="22" fill="url(#glow)"/>
     <circle cx="30" cy="210" r="22" fill="url(#glow)"/>
     <g fill="#f4a63a">
-      <circle cx="90" cy="60" r="8"/><circle cx="210" cy="120" r="8"/><circle cx="30" cy="210" r="8"/>
+      <circle cx="90" cy="60" r="8"/><circle cx="30" cy="210" r="8"/>
     </g>
     <g font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#7f9daa" letter-spacing="0.5">
-      <circle cx="10" cy="308" r="6" fill="#f4a63a"/><text x="24" y="313">came back (3)</text>
-      <circle cx="136" cy="308" r="6" fill="#2a4a56"/><text x="150" y="313">never returned (97)</text>
+      <circle cx="10" cy="308" r="6" fill="#f4a63a"/><text x="24" y="313">came back (2)</text>
+      <circle cx="136" cy="308" r="6" fill="#2a4a56"/><text x="150" y="313">never returned (98)</text>
     </g>
   </g>
 </svg>

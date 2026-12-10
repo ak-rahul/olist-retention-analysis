@@ -4,7 +4,12 @@
    - chi-square test on late vs on-time x bad vs not-bad review
    - logistic regression controlling for basket size, freight share,
      multi-seller orders, customer state and purchase month
-2. A late first order lowers the chance that the customer ever buys again.
+   - the same regression on reviews written after the parcel arrived only.
+     Olist asks for the review around the promised date, so most late orders are
+     reviewed while the parcel is still on its way; the full-sample odds ratio
+     mixes "the parcel came late" with "the parcel has not come yet".
+2. Does a late first order lower the chance that the customer ever buys again?
+   A repeat is another order 24+ hours after the first (dim_customer.is_repeat).
    - two-proportion z-test
    - logistic regression with state, cohort month and first-order value as controls
 3. A rough revenue-at-risk estimate from (2).
@@ -58,10 +63,12 @@ def test_late_vs_review(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
         SELECT is_late::INTEGER AS late, is_bad_review::INTEGER AS bad_review,
                n_items, (n_sellers > 1)::INTEGER AS multi_seller,
                ln(gmv) AS log_gmv, freight_share,
-               customer_state, strftime(purchase_month, '%Y-%m') AS month
+               customer_state, strftime(purchase_month, '%Y-%m') AS month,
+               review_before_delivery::INTEGER AS reviewed_in_transit
         FROM fct_orders
         WHERE is_valid_sale AND is_delivered AND review_score IS NOT NULL
           AND gmv > 0
+        ORDER BY order_id  -- fixed row order, so the fitted numbers are identical run to run
     """).df().pipe(group_small_states)
 
     print("\n## 1. Late delivery vs bad review (1-2 stars)")
@@ -73,16 +80,23 @@ def test_late_vs_review(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     chi2, p, dof, _ = chi2_contingency(table)
     print(f"chi-square = {chi2:,.1f}, dof = {dof}, p = {p:.2e}")
 
-    model = smf.logit(
-        "bad_review ~ late + n_items + multi_seller + log_gmv + freight_share"
-        " + C(customer_state) + C(month)",
-        data=df,
-    ).fit(disp=False, maxiter=500)
-    ors = odds_ratio_table(model, ["late", "multi_seller", "n_items", "log_gmv", "freight_share"])
-    print("Logistic regression (controls: state, month):")
-    print(ors.to_string(index=False, float_format=lambda x: f"{x:.3g}"))
-    ors.insert(0, "model", "bad_review")
-    return ors
+    timing = df.groupby(["late", "reviewed_in_transit"])["bad_review"].agg(["count", "mean"])
+    print("By review timing (reviewed_in_transit = review written before the parcel arrived):")
+    print(timing.rename(columns={"count": "orders", "mean": "bad_review_rate"}).to_string())
+
+    formula = ("bad_review ~ late + n_items + multi_seller + log_gmv + freight_share"
+               " + C(customer_state) + C(month)")
+    terms = ["late", "multi_seller", "n_items", "log_gmv", "freight_share"]
+    out = []
+    for label, part in [("bad_review_all", df),
+                        ("bad_review_after_arrival", df[df["reviewed_in_transit"] == 0])]:
+        model = smf.logit(formula, data=part).fit(disp=False, maxiter=500)
+        ors = odds_ratio_table(model, terms)
+        print(f"Logistic regression, {label} ({len(part):,} orders; controls: state, month):")
+        print(ors.to_string(index=False, float_format=lambda x: f"{x:.3g}"))
+        ors.insert(0, "model", label)
+        out.append(ors)
+    return pd.concat(out)
 
 
 def test_first_order_vs_repeat(con: duckdb.DuckDBPyConnection) -> tuple[pd.DataFrame, dict]:
@@ -97,6 +111,7 @@ def test_first_order_vs_repeat(con: duckdb.DuckDBPyConnection) -> tuple[pd.DataF
           AND first_order_late IS NOT NULL
           AND first_order_review IS NOT NULL
           AND first_order_gmv > 0
+        ORDER BY customer_unique_id
     """).df().pipe(group_small_states)
 
     print("\n## 2. Late first order vs ever buying again (first orders before 2018-03)")

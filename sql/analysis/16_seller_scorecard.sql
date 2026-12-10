@@ -6,8 +6,8 @@
 WITH scored AS (
     SELECT
         *,
-        ntile(4) OVER (ORDER BY avg_review DESC)   AS review_quartile,
-        ntile(4) OVER (ORDER BY late_rate ASC)     AS late_quartile
+        ntile(4) OVER (ORDER BY avg_review DESC, seller_id) AS review_quartile,
+        ntile(4) OVER (ORDER BY late_rate ASC, seller_id)   AS late_quartile
     FROM fct_seller
     WHERE n_orders >= 30
 ),

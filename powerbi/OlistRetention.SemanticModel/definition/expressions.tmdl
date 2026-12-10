@@ -1,6 +1,7 @@
 /// Folder that holds this repository (the one with data\ and reports\). Change it in
 /// Transform data > Edit parameters if the repo lives somewhere else.
 expression DataFolder = "D:\data-analytics-1" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 604a33b9-4c37-4f2c-905d-87f7fdfdcf01
 
 	annotation PBI_ResultType = Text
 

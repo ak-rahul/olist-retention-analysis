@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OlistRetention"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "43917db1-0de7-4057-86e2-98c51a272cc7"
+  }
+}

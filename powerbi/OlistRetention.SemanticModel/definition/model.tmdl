@@ -10,6 +10,8 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["DataFolder","fct_orders","dim_customer","fct_seller","cohort_retention","rfm_segments"]
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table fct_orders
 ref table dim_customer
 ref table fct_seller

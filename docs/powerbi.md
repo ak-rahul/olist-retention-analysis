@@ -18,7 +18,7 @@ Options → Preview features, then restart: *Power BI Project (.pbip) save optio
 model using TMDL format* and *Store reports using enhanced metadata format (PBIR)*.
 
 After a refresh, the overview cards match the SQL results: 97,905 orders, Total GMV 15.68M,
-AOV 160.19, 94,703 customers, repeat rate 3.0%, late rate 6.8%, average review 4.12.
+AOV 160.19, 94,703 customers, repeat rate 2.1%, late rate 6.8%, average review 4.12.
 
 ## Model
 
@@ -53,7 +53,7 @@ Total GMV = SUM(fct_orders[gmv])
 AOV = DIVIDE([Total GMV], [Orders])
 Customers = DISTINCTCOUNT(fct_orders[customer_unique_id])
 
-Repeat Rate =                      -- follows the slicers
+Repeat Rate =                      -- follows the slicers; is_repeat = another order 24+ hours after the first
 DIVIDE(CALCULATE([Customers], dim_customer[is_repeat] = TRUE()), [Customers])
 
 Late Rate =
@@ -74,6 +74,19 @@ GMV MoM % =
 VAR prev = CALCULATE([Total GMV], DATEADD('Date'[Date], -1, MONTH))
 RETURN DIVIDE([Total GMV] - prev, prev)
 
+-- Reviews written once the parcel had arrived; most reviews of late orders are written before
+Bad Review Rate (after arrival) =
+DIVIDE(
+    CALCULATE([Orders], fct_orders[is_bad_review] = TRUE(), fct_orders[review_before_delivery] = FALSE()),
+    CALCULATE([Orders], NOT ISBLANK(fct_orders[review_score]), fct_orders[review_before_delivery] = FALSE())
+)
+
+Reviewed Before Arrival % =
+DIVIDE(
+    CALCULATE([Orders], fct_orders[review_before_delivery] = TRUE()),
+    CALCULATE([Orders], NOT ISBLANK(fct_orders[review_before_delivery]))
+)
+
 Median Delivery Days = MEDIAN(fct_orders[delivery_days])
 
 Retention % = DIVIDE(SUM(cohort_retention[active_customers]), SUM(cohort_retention[cohort_customers]))
@@ -92,7 +105,8 @@ month; late rate by month as its own line chart rather than a second axis.
 by RFM segment.
 
 **Delivery and sellers**: late rate by state as a sorted bar chart (map visuals can be switched off
-in some tenants); 1–2 star review rate by lateness bucket; seller scorecard sorted by late rate,
+in some tenants); 1–2 star review rate by lateness bucket (add `Bad Review Rate (after arrival)`
+and `Reviewed Before Arrival %` to the same visual to show how much of it is customers still waiting); seller scorecard sorted by late rate,
 with a slicer on the seller's order count.
 
 The cohort matrix has no colour scale in the files. Add one in Desktop: select the matrix, then

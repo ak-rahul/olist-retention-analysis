@@ -1,46 +1,55 @@
 table rfm_segments
+	lineageTag: 2665a6c3-a328-45f4-9c77-eee310f57447
 
 	measure 'Segment Customers' = SUM(rfm_segments[customers])
 		formatString: #,0
+		lineageTag: f1deb559-f979-474f-9d89-6476b075301b
 
 	column segment
 		dataType: string
+		lineageTag: fdfd389d-d766-4d2a-bb77-970c084c3fe6
 		summarizeBy: none
 		sourceColumn: segment
 
 	column customers
 		dataType: int64
 		formatString: #,0
+		lineageTag: 64ee6e66-4a96-4d64-9c62-51a2758d7074
 		summarizeBy: sum
 		sourceColumn: customers
 
 	column customer_share_pct
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 0605682d-a7d8-4e77-af20-dd54d2390370
 		summarizeBy: none
 		sourceColumn: customer_share_pct
 
 	column avg_recency_days
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 388305a0-5642-4fc4-be34-a2ec68caac96
 		summarizeBy: none
 		sourceColumn: avg_recency_days
 
 	column avg_orders
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 983722d9-2de9-4084-8372-25348bc20a3f
 		summarizeBy: none
 		sourceColumn: avg_orders
 
 	column avg_spend
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 255e6ed0-1e48-4dac-889d-5e6f3438f70d
 		summarizeBy: none
 		sourceColumn: avg_spend
 
 	column total_spend
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 02e6ff72-67d9-4e31-9653-19b0cdaf7cc4
 		summarizeBy: sum
 		sourceColumn: total_spend
 

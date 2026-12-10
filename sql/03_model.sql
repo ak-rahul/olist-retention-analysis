@@ -71,7 +71,12 @@ SELECT
     r.has_comment,
     r.review_score <= 2                                             AS is_bad_review,
     -- Customer sequence
-    row_number() OVER (PARTITION BY c.customer_unique_id ORDER BY o.order_purchase_ts) AS customer_order_seq
+    row_number() OVER (PARTITION BY c.customer_unique_id ORDER BY o.order_purchase_ts, o.order_id) AS customer_order_seq,
+    -- Olist asks for the review around the promised date, so for many late orders the
+    -- review is written while the parcel is still on its way. Compared by calendar date
+    -- because review_creation_ts carries no time of day.
+    CASE WHEN r.review_creation_ts IS NULL OR o.delivered_customer_ts IS NULL THEN NULL
+         ELSE r.review_creation_ts::DATE < o.delivered_customer_ts::DATE END AS review_before_delivery
 FROM orders o
 JOIN customers c USING (customer_id)
 LEFT JOIN stg_order_items_agg i USING (order_id)
@@ -83,34 +88,47 @@ WITH valid AS (
     SELECT * FROM fct_orders WHERE is_valid_sale
 ),
 first_order AS (
-    SELECT customer_unique_id, order_id AS first_order_id, purchase_month AS cohort_month,
+    SELECT customer_unique_id, order_purchase_ts AS first_ts,
+           order_id AS first_order_id, purchase_month AS cohort_month,
            customer_state, is_late AS first_order_late, review_score AS first_order_review,
            delivery_days AS first_order_delivery_days, gmv AS first_order_gmv
     FROM valid
-    QUALIFY row_number() OVER (PARTITION BY customer_unique_id ORDER BY order_purchase_ts) = 1
+    QUALIFY row_number() OVER (PARTITION BY customer_unique_id ORDER BY order_purchase_ts, order_id) = 1
 )
+-- A repeat customer placed another order at least 24 hours after the first one.
+-- About 30% of customers with 2+ orders placed them within a day of each other:
+-- one shopping trip split into several checkouts, not a customer coming back.
 SELECT
-    f.*,
+    f.* EXCLUDE (first_ts),
     count(*)                         AS n_orders,
     sum(v.gmv)                       AS lifetime_gmv,
     min(v.order_purchase_ts)         AS first_purchase_ts,
     max(v.order_purchase_ts)         AS last_purchase_ts,
-    count(*) > 1                     AS is_repeat
+    count(*) FILTER (WHERE v.order_purchase_ts >= f.first_ts + INTERVAL 24 HOUR) > 0 AS is_repeat
 FROM first_order f
 JOIN valid v USING (customer_unique_id)
 GROUP BY ALL;
 
+-- One row per seller. Every measure is averaged over the seller's orders, not over item
+-- rows, so an order with five items from one seller counts once.
 CREATE OR REPLACE TABLE fct_seller AS
+WITH seller_orders AS (
+    SELECT order_id, seller_id,
+           sum(price)              AS revenue,
+           max(shipping_limit_ts)  AS shipping_limit_ts
+    FROM order_items
+    GROUP BY order_id, seller_id
+)
 SELECT
-    i.seller_id,
+    so.seller_id,
     s.seller_state,
-    count(DISTINCT i.order_id)                                          AS n_orders,
-    sum(i.price)                                                        AS revenue,
+    count(*)                                                            AS n_orders,
+    sum(so.revenue)                                                     AS revenue,
     avg(o.review_score)                                                 AS avg_review,
     avg(o.is_late::INTEGER)                                             AS late_rate,
     avg(date_diff('hour', o2.order_approved_ts, o2.delivered_carrier_ts) / 24.0) AS avg_days_to_ship,
-    avg((o2.delivered_carrier_ts > i.shipping_limit_ts)::INTEGER)       AS missed_ship_limit_rate
-FROM order_items i
+    avg((o2.delivered_carrier_ts > so.shipping_limit_ts)::INTEGER)      AS missed_ship_limit_rate
+FROM seller_orders so
 JOIN sellers s USING (seller_id)
 JOIN fct_orders o USING (order_id)
 JOIN orders o2 USING (order_id)

@@ -1,29 +1,36 @@
 table fct_orders
+	lineageTag: bf857056-11aa-4441-b487-b86beebb0977
 
 	measure Orders = COUNTROWS(fct_orders)
 		formatString: #,0
 		displayFolder: Sales
+		lineageTag: 5aa5ee7a-f5e9-4415-8eef-efab6f11e369
 
 	measure 'Total GMV' = SUM(fct_orders[gmv])
 		formatString: #,0
 		displayFolder: Sales
+		lineageTag: 3bb22dc6-bacb-4c27-b04a-592ab25a9e5e
 
 	measure AOV = DIVIDE([Total GMV], [Orders])
 		formatString: #,0.00
 		displayFolder: Sales
+		lineageTag: 50a712c5-8b3a-4369-afe9-927482df0ed4
 
 	measure Customers = DISTINCTCOUNT(fct_orders[customer_unique_id])
 		formatString: #,0
 		displayFolder: Customers
+		lineageTag: 11d0c2ff-9168-42ef-8426-151f19e5ec12
 
 	measure 'Repeat Rate' =
-			// Share of customers in the current filter context who ever placed 2+ orders.
+			// Share of customers in the current filter context who ordered again
+			// at least 24 hours after their first order (dim_customer[is_repeat]).
 			DIVIDE(
 			    CALCULATE([Customers], dim_customer[is_repeat] = TRUE()),
 			    [Customers]
 			)
 		formatString: 0.0%
 		displayFolder: Customers
+		lineageTag: 07fde8bb-442d-4311-80e4-a5bcd1b43bf8
 
 	measure 'Late Rate' =
 			DIVIDE(
@@ -32,10 +39,12 @@ table fct_orders
 			)
 		formatString: 0.0%
 		displayFolder: Delivery
+		lineageTag: f88d4191-8045-4b04-934b-1ab1898b47ed
 
 	measure 'Avg Review' = AVERAGE(fct_orders[review_score])
 		formatString: 0.00
 		displayFolder: Reviews
+		lineageTag: 6dd13bed-5612-4ea8-9a9b-42eaa81b0d77
 
 	measure 'Bad Review Rate' =
 			DIVIDE(
@@ -44,180 +53,243 @@ table fct_orders
 			)
 		formatString: 0.0%
 		displayFolder: Reviews
+		lineageTag: 36cdb451-6e82-48dd-ba13-88a6ff121f62
+
+	measure 'Bad Review Rate (after arrival)' =
+			// Reviews written once the parcel had arrived. Most reviews of late orders are
+			// written while the parcel is still on its way, which inflates the plain rate.
+			DIVIDE(
+			    CALCULATE([Orders], fct_orders[is_bad_review] = TRUE(), fct_orders[review_before_delivery] = FALSE()),
+			    CALCULATE([Orders], NOT ISBLANK(fct_orders[review_score]), fct_orders[review_before_delivery] = FALSE())
+			)
+		formatString: 0.0%
+		displayFolder: Reviews
+		lineageTag: f0cc2cd6-445c-44a1-acce-c856c6218bfa
+
+	measure 'Reviewed Before Arrival %' =
+			DIVIDE(
+			    CALCULATE([Orders], fct_orders[review_before_delivery] = TRUE()),
+			    CALCULATE([Orders], NOT ISBLANK(fct_orders[review_before_delivery]))
+			)
+		formatString: 0.0%
+		displayFolder: Reviews
+		lineageTag: aeb90e0c-6523-4cf3-bae2-77847e2e0fd0
 
 	measure 'GMV MoM %' =
 			VAR prev = CALCULATE([Total GMV], DATEADD('Date'[Date], -1, MONTH))
 			RETURN DIVIDE([Total GMV] - prev, prev)
 		formatString: 0.0%
 		displayFolder: Sales
+		lineageTag: f161525b-da2e-4055-bd5a-efe6728bb7ea
 
 	measure 'Median Delivery Days' = MEDIAN(fct_orders[delivery_days])
 		formatString: 0.0
 		displayFolder: Delivery
+		lineageTag: 55b97dbb-30a5-4311-a6ca-eacc5aaafe78
 
 	column order_id
 		dataType: string
+		lineageTag: bb2c0166-257a-4751-aea2-5c3fdadaf647
 		summarizeBy: none
 		sourceColumn: order_id
 
 	column customer_unique_id
 		dataType: string
+		lineageTag: e2b14c62-8568-45d3-ab5e-b30065fc85e5
 		summarizeBy: none
 		sourceColumn: customer_unique_id
 
 	column customer_state
 		dataType: string
+		lineageTag: cfc9f604-eb86-4b43-9229-442aaaf93bcd
 		summarizeBy: none
 		sourceColumn: customer_state
 
 	column customer_city
 		dataType: string
+		lineageTag: 674e87ca-c37c-42ee-a1af-8f172f6afd6b
 		summarizeBy: none
 		sourceColumn: customer_city
 
 	column order_status
 		dataType: string
+		lineageTag: 978d98ba-b6b5-40b5-95e7-88f379583ce9
 		summarizeBy: none
 		sourceColumn: order_status
 
 	column is_valid_sale
 		dataType: boolean
+		lineageTag: 18329b07-4ade-4cba-9e1e-246608a1947a
 		summarizeBy: none
 		sourceColumn: is_valid_sale
 
 	column order_purchase_ts
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 41fe96fb-74bd-4801-b9b3-5c05dad1d210
 		summarizeBy: none
 		sourceColumn: order_purchase_ts
 
 	column purchase_month
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: a2f884ed-0f31-4bba-80c2-64df5745566b
 		summarizeBy: none
 		sourceColumn: purchase_month
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column n_items
 		dataType: int64
 		formatString: #,0
+		lineageTag: 3fdb0045-5566-4781-b396-59056c89ea08
 		summarizeBy: none
 		sourceColumn: n_items
 
 	column n_sellers
 		dataType: int64
 		formatString: #,0
+		lineageTag: 1179f9f3-f08d-4525-b2fa-f0a158a83011
 		summarizeBy: none
 		sourceColumn: n_sellers
 
 	column items_value
 		dataType: decimal
 		formatString: #,0.00
+		lineageTag: f447b3cb-5a6f-4052-b854-b016699d0b0c
 		summarizeBy: sum
 		sourceColumn: items_value
 
 	column freight_value
 		dataType: decimal
 		formatString: #,0.00
+		lineageTag: 70564618-794e-4179-a5e4-365eba6b3226
 		summarizeBy: sum
 		sourceColumn: freight_value
 
 	column gmv
 		dataType: decimal
 		formatString: #,0.00
+		lineageTag: 92a12875-93d7-42c3-b460-4b89b73f9932
 		summarizeBy: sum
 		sourceColumn: gmv
 
 	column freight_share
 		dataType: double
 		formatString: 0.0%
+		lineageTag: 94c6b390-1039-4d02-8f8e-91ab95f5bca5
 		summarizeBy: none
 		sourceColumn: freight_share
 
 	column main_category
 		dataType: string
+		lineageTag: 4316a81a-c9b5-411b-a198-c3e448d364a5
 		summarizeBy: none
 		sourceColumn: main_category
 
 	column main_seller_id
 		dataType: string
+		lineageTag: 51a31b86-1edb-4b73-9a51-719354c4487e
 		summarizeBy: none
 		sourceColumn: main_seller_id
 
 	column payment_value
 		dataType: decimal
 		formatString: #,0.00
+		lineageTag: 3c8e9976-896e-4964-8423-ec25673f963a
 		summarizeBy: sum
 		sourceColumn: payment_value
 
 	column max_installments
 		dataType: int64
 		formatString: #,0
+		lineageTag: e1d03559-8ceb-4db2-b712-3d6402f79bda
 		summarizeBy: none
 		sourceColumn: max_installments
 
 	column main_payment_type
 		dataType: string
+		lineageTag: 4670c3c7-11da-4515-a1c0-a5b58fb27981
 		summarizeBy: none
 		sourceColumn: main_payment_type
 
 	column is_delivered
 		dataType: boolean
+		lineageTag: 1733562e-7800-4aff-ae26-4989d0f315fa
 		summarizeBy: none
 		sourceColumn: is_delivered
 
 	column delivery_days
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 53e88c4c-135d-4390-805f-461f512e1b6d
 		summarizeBy: none
 		sourceColumn: delivery_days
 
 	column promised_days
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 32b90fa1-2f38-4b00-a6b2-f148c9d0ce9f
 		summarizeBy: none
 		sourceColumn: promised_days
 
 	column days_late
 		dataType: double
 		formatString: #,0.00
+		lineageTag: b2c211ee-13bf-4f64-b6b9-0efa7b678554
 		summarizeBy: none
 		sourceColumn: days_late
 
 	column is_late
 		dataType: boolean
+		lineageTag: 75bca3db-c8f1-4ec4-a61d-93da5e0eba14
 		summarizeBy: none
 		sourceColumn: is_late
 
 	column review_score
 		dataType: int64
 		formatString: #,0
+		lineageTag: d7346e2a-4909-4f18-9719-5ea58d84cbea
 		summarizeBy: none
 		sourceColumn: review_score
 
 	column has_comment
 		dataType: boolean
+		lineageTag: 68709c49-39e1-42e6-a7d3-baecb63ef341
 		summarizeBy: none
 		sourceColumn: has_comment
 
 	column is_bad_review
 		dataType: boolean
+		lineageTag: 6a1e9474-b66d-475a-8cbd-dfa05f82509b
 		summarizeBy: none
 		sourceColumn: is_bad_review
 
 	column customer_order_seq
 		dataType: int64
 		formatString: #,0
+		lineageTag: bbb8153d-1253-4b42-bd23-3bedeb3c186d
 		summarizeBy: none
 		sourceColumn: customer_order_seq
+
+	column review_before_delivery
+		dataType: boolean
+		lineageTag: 2d9266eb-4cdc-4016-bd4f-0c99043ad5f6
+		summarizeBy: none
+		sourceColumn: review_before_delivery
 
 	column purchase_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: c2113eb2-6ed8-4ab7-aeb9-b2a4c8f896e6
 		summarizeBy: none
 		sourceColumn: purchase_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column lateness_bucket
 		dataType: string
+		lineageTag: 8d78e799-2383-4d80-8cc8-3d2aa882ceef
 		summarizeBy: none
 		sourceColumn: lateness_bucket
 
@@ -227,7 +299,7 @@ table fct_orders
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "\data\marts\fct_orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Typed = Table.TransformColumnTypes(Headers, {{"order_id", type text}, {"customer_unique_id", type text}, {"customer_state", type text}, {"customer_city", type text}, {"order_status", type text}, {"is_valid_sale", type logical}, {"order_purchase_ts", type datetime}, {"purchase_month", type date}, {"n_items", Int64.Type}, {"n_sellers", Int64.Type}, {"items_value", Currency.Type}, {"freight_value", Currency.Type}, {"gmv", Currency.Type}, {"freight_share", type number}, {"main_category", type text}, {"main_seller_id", type text}, {"payment_value", Currency.Type}, {"max_installments", Int64.Type}, {"main_payment_type", type text}, {"is_delivered", type logical}, {"delivery_days", type number}, {"promised_days", type number}, {"days_late", type number}, {"is_late", type logical}, {"review_score", Int64.Type}, {"has_comment", type logical}, {"is_bad_review", type logical}, {"customer_order_seq", Int64.Type}}, "en-US"),
+				    Typed = Table.TransformColumnTypes(Headers, {{"order_id", type text}, {"customer_unique_id", type text}, {"customer_state", type text}, {"customer_city", type text}, {"order_status", type text}, {"is_valid_sale", type logical}, {"order_purchase_ts", type datetime}, {"purchase_month", type date}, {"n_items", Int64.Type}, {"n_sellers", Int64.Type}, {"items_value", Currency.Type}, {"freight_value", Currency.Type}, {"gmv", Currency.Type}, {"freight_share", type number}, {"main_category", type text}, {"main_seller_id", type text}, {"payment_value", Currency.Type}, {"max_installments", Int64.Type}, {"main_payment_type", type text}, {"is_delivered", type logical}, {"delivery_days", type number}, {"promised_days", type number}, {"days_late", type number}, {"is_late", type logical}, {"review_score", Int64.Type}, {"has_comment", type logical}, {"is_bad_review", type logical}, {"customer_order_seq", Int64.Type}, {"review_before_delivery", type logical}}, "en-US"),
 				    Valid = Table.SelectRows(Typed, each [is_valid_sale] = true),
 				    WithDate = Table.AddColumn(Valid, "purchase_date", each DateTime.Date([order_purchase_ts]), type date),
 				    // Same buckets as sql/analysis/13_late_delivery_vs_review.sql; blank unless delivered with a review.

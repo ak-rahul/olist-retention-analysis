@@ -118,10 +118,42 @@ def test_headline_numbers(con):
     assert orders == 97_905
     assert customers == 94_703
     repeat = scalar(con, "SELECT avg(is_repeat::INTEGER) FROM dim_customer")
-    assert repeat == pytest.approx(0.0303, abs=0.0005)
+    assert repeat == pytest.approx(0.0214, abs=0.0005)
     late = scalar(con, """
         SELECT avg(is_late::INTEGER) FROM fct_orders WHERE is_valid_sale AND is_delivered""")
     assert late == pytest.approx(0.0679, abs=0.0005)
+
+
+def test_repeat_needs_an_order_24_hours_after_the_first(con):
+    # Orders split across checkouts in one shopping trip must not make a customer "repeat".
+    wrong = scalar(con, """
+        SELECT count(*) FROM dim_customer d
+        WHERE d.is_repeat <> EXISTS (
+            SELECT 1 FROM fct_orders o
+            WHERE o.is_valid_sale AND o.customer_unique_id = d.customer_unique_id
+              AND o.order_purchase_ts >= d.first_purchase_ts + INTERVAL 24 HOUR)""")
+    assert wrong == 0
+    same_day_only = scalar(con, "SELECT count(*) FROM dim_customer WHERE n_orders > 1 AND NOT is_repeat")
+    assert same_day_only > 0
+
+
+def test_review_timing_flag(con):
+    missing = scalar(con, """
+        SELECT count(*) FROM fct_orders
+        WHERE is_delivered AND review_score IS NOT NULL AND review_before_delivery IS NULL""")
+    assert missing == 0
+    share = scalar(con, """
+        SELECT avg(review_before_delivery::INTEGER) FROM fct_orders
+        WHERE is_valid_sale AND is_late AND review_score IS NOT NULL""")
+    assert share == pytest.approx(0.745, abs=0.005)
+
+
+def test_seller_measures_count_each_order_once(con):
+    n_orders = scalar(con, "SELECT sum(n_orders) FROM fct_seller")
+    pairs = scalar(con, """
+        SELECT count(*) FROM (SELECT DISTINCT i.order_id, i.seller_id FROM order_items i
+                              JOIN fct_orders o USING (order_id) WHERE o.is_valid_sale)""")
+    assert n_orders == pairs
 
 
 # --- late-delivery features: no information from after checkout ---------------------------------

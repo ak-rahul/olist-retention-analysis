@@ -1,6 +1,11 @@
 -- 13_late_delivery_vs_review.sql
 -- Business question: how much does a late delivery hurt the customer's review?
 -- Buckets delivered orders by days early/late against the promised date.
+--
+-- Olist asks for the review around the promised date. For most late orders the
+-- review is therefore written while the parcel is still on its way, so the bad-review
+-- rate is shown three ways: all reviews, reviews written after the parcel arrived,
+-- and reviews written while it was still in transit.
 
 WITH delivered AS (
     SELECT
@@ -19,11 +24,18 @@ WITH delivered AS (
 )
 SELECT
     lateness_bucket,
-    count(*)                                         AS orders,
-    round(100.0 * count(*) / sum(count(*)) OVER (), 2) AS share_of_orders_pct,
-    round(avg(review_score), 2)                      AS avg_review,
-    round(100 * avg(is_bad_review::INTEGER), 1)      AS bad_review_pct,
-    round(100 * avg((review_score = 5)::INTEGER), 1) AS five_star_pct
+    count(*)                                                  AS orders,
+    round(100.0 * count(*) / sum(count(*)) OVER (), 2)        AS share_of_orders_pct,
+    round(avg(review_score), 2)                               AS avg_review,
+    round(100 * avg(is_bad_review::INTEGER), 1)               AS bad_review_pct,
+    round(100 * avg((review_score = 5)::INTEGER), 1)          AS five_star_pct,
+    round(100 * avg(review_before_delivery::INTEGER), 1)      AS reviewed_before_arrival_pct,
+    count(*) FILTER (WHERE NOT review_before_delivery)        AS orders_reviewed_after_arrival,
+    round(100 * avg(is_bad_review::INTEGER) FILTER (WHERE NOT review_before_delivery), 1)
+                                                              AS bad_review_pct_after_arrival,
+    count(*) FILTER (WHERE review_before_delivery)            AS orders_reviewed_before_arrival,
+    round(100 * avg(is_bad_review::INTEGER) FILTER (WHERE review_before_delivery), 1)
+                                                              AS bad_review_pct_before_arrival
 FROM delivered
 GROUP BY lateness_bucket
 ORDER BY lateness_bucket;

@@ -25,6 +25,7 @@ FIGS = ROOT / "reports" / "figures"
 
 # Palette (light mode)
 BLUE = "#257de0"
+ORANGE = "#f47230"
 BLUE_LIGHT = "#84b9f3"
 CRITICAL = "#dc3c3d"
 INK = "#191919"
@@ -93,25 +94,42 @@ def fig_monthly(df: pd.DataFrame) -> None:
 
 
 def fig_lateness(df: pd.DataFrame) -> None:
+    """Bad-review rate by lateness, split by whether the review was written after the
+    parcel arrived or while it was still on its way. Groups with < 50 reviews are left out."""
     df = df.copy()
     df["label"] = df["lateness_bucket"].str.slice(3).str.replace(" days ", " days\n", regex=False)
-    is_late = df["lateness_bucket"].str.contains("late")
-    colors = np.where(is_late, CRITICAL, BLUE_LIGHT)
+    x = np.arange(len(df))
+    w = 0.38
+    MIN_N = 50
+    series = [
+        ("Reviewed after the parcel arrived", "bad_review_pct_after_arrival",
+         "orders_reviewed_after_arrival", BLUE, -w / 2),
+        ("Reviewed while the parcel was still on its way", "bad_review_pct_before_arrival",
+         "orders_reviewed_before_arrival", ORANGE, w / 2),
+    ]
 
-    fig, ax = plt.subplots(figsize=(9, 4.6))
-    bars = ax.bar(df["label"], df["bad_review_pct"], color=colors, width=0.7)
-    for b, v, n in zip(bars, df["bad_review_pct"], df["orders"]):
-        ax.annotate(f"{v:.0f}%", (b.get_x() + b.get_width() / 2, v), xytext=(0, 4),
-                    textcoords="offset points", ha="center", fontsize=10, fontweight="bold")
-        ax.annotate(f"n={n:,}", (b.get_x() + b.get_width() / 2, 0), xytext=(0, -40),
-                    textcoords="offset points", ha="center", fontsize=8, color=INK_2)
+    fig, ax = plt.subplots(figsize=(10, 5.2))
+    for name, col, ncol, color, dx in series:
+        keep = df[ncol] >= MIN_N
+        vals = df[col].where(keep)
+        ax.bar(x[keep] + dx, vals[keep], width=w - 0.03, color=color, label=name)
+        for xi, v in zip(x[keep] + dx, vals[keep]):
+            ax.annotate(f"{v:.0f}%", (xi, v), xytext=(0, 3), textcoords="offset points",
+                        ha="center", fontsize=8.5, color=INK)
+    def pct(v: float) -> str:
+        return "<1%" if 0 < v < 1 else ">99%" if 99 < v < 100 else f"{v:.0f}%"
+
+    for xi, share in zip(x, df["reviewed_before_arrival_pct"]):
+        ax.annotate(f"{pct(share)} reviewed\nbefore arrival", (xi, 0), xytext=(0, -46),
+                    textcoords="offset points", ha="center", fontsize=7.5, color=INK_2)
+    ax.set_xticks(x, df["label"], fontsize=9)
     ax.set_ylabel("Orders with a 1-2 star review (%)")
-    ax.set_ylim(0, 92)
+    ax.set_ylim(0, 95)
     ax.grid(axis="x", visible=False)
-    ax.tick_params(axis="x", labelsize=9)
-    ax.set_title("A late order is nearly 7x as likely to get a 1-2 star review\n"
-                 "Delivered orders by arrival vs the promised date (blue = early or on time, red = late)",
-                 fontsize=11)
+    ax.legend(loc="upper left", frameon=False, fontsize=9)
+    ax.set_title("Most bad reviews of late orders are written before the parcel arrives\n"
+                 "1-2 star review rate by arrival vs the promised date, split by when the review\n"
+                 "was written (groups with fewer than 50 reviews hidden)", fontsize=11)
     save(fig, "02_lateness_vs_bad_review.png")
 
 

@@ -1,10 +1,12 @@
 table Date
+	lineageTag: b77c62e2-d85e-4254-9e15-f14def037fef
 	dataCategory: Time
 
 	column Date
 		dataType: dateTime
 		isKey
 		formatString: yyyy-mm-dd
+		lineageTag: 0019b682-7d10-4cef-bc1e-30867c259b9c
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Date]
@@ -12,6 +14,7 @@ table Date
 	column Month
 		dataType: dateTime
 		formatString: mmm yyyy
+		lineageTag: cbfe948c-de75-4449-b586-c5e1c550c6fa
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Month]

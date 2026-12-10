@@ -1,35 +1,44 @@
 table cohort_retention
+	lineageTag: ba041820-f309-4207-ad03-d83a8076961c
 
 	measure 'Retention %' = DIVIDE(SUM(cohort_retention[active_customers]), SUM(cohort_retention[cohort_customers]))
 		formatString: 0.0%
+		lineageTag: 13b4fe0d-d234-45fc-8fca-8fff477b4d60
 
 	column cohort_month
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 315c94ff-442b-4047-a098-47be0881b386
 		summarizeBy: none
 		sourceColumn: cohort_month
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column cohort_customers
 		dataType: int64
 		formatString: #,0
+		lineageTag: 76c3e507-71ab-4a8a-a3d0-780c2bb9f3ec
 		summarizeBy: sum
 		sourceColumn: cohort_customers
 
 	column months_since_first
 		dataType: int64
 		formatString: #,0
+		lineageTag: c703acc2-7989-4f1d-8881-6e4503744eae
 		summarizeBy: none
 		sourceColumn: months_since_first
 
 	column active_customers
 		dataType: int64
 		formatString: #,0
+		lineageTag: 8d09c68f-b609-4535-a279-216d3fbed5be
 		summarizeBy: sum
 		sourceColumn: active_customers
 
 	column retention_pct
 		dataType: double
 		formatString: #,0.00
+		lineageTag: cbb01d6b-3105-4bb1-b965-9c4a947ec505
 		summarizeBy: none
 		sourceColumn: retention_pct
 

@@ -1,48 +1,57 @@
 table fct_seller
+	lineageTag: b48bd2a4-bd64-4b0b-83c1-902d8d8f8c6a
 
 	column seller_id
 		dataType: string
+		lineageTag: 43f64933-df28-483e-bd7b-f7164c20f2f6
 		summarizeBy: none
 		sourceColumn: seller_id
 
 	column seller_state
 		dataType: string
+		lineageTag: a1678c3e-8aeb-4082-8daf-ce4b2ba2424a
 		summarizeBy: none
 		sourceColumn: seller_state
 
 	column n_orders
 		dataType: int64
 		formatString: #,0
+		lineageTag: d968737a-ac4f-4078-95d8-a76063257191
 		summarizeBy: sum
 		sourceColumn: n_orders
 
 	column revenue
 		dataType: decimal
 		formatString: #,0.00
+		lineageTag: 5f9e22a5-51e7-4c0c-9f5d-38cdf6426c31
 		summarizeBy: sum
 		sourceColumn: revenue
 
 	column avg_review
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 2da27f13-d354-41d7-a902-fbf45ea298af
 		summarizeBy: none
 		sourceColumn: avg_review
 
 	column late_rate
 		dataType: double
 		formatString: 0.0%
+		lineageTag: 00636e9a-ccf6-4054-bd17-38bfea4ad971
 		summarizeBy: none
 		sourceColumn: late_rate
 
 	column avg_days_to_ship
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 8af6abb9-116b-4ff0-a29b-2d4084da7249
 		summarizeBy: none
 		sourceColumn: avg_days_to_ship
 
 	column missed_ship_limit_rate
 		dataType: double
 		formatString: 0.0%
+		lineageTag: e247dbec-e9ee-41ae-acb9-109f8d15c7ea
 		summarizeBy: none
 		sourceColumn: missed_ship_limit_rate
 

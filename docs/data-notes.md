@@ -15,7 +15,9 @@ repository; download it with the Kaggle command in the [README](../README.md#run
 | Valid sale | An order that is not canceled or unavailable and has at least one item. |
 | GMV | Item value plus freight. |
 | Late | Delivered on a later calendar day than the estimated delivery date. |
-| Repeat customer | A customer with two or more valid orders in the window. |
+| Repeat customer | A customer with another valid order placed at least 24 hours after their first. About 30% of customers with two or more orders placed them within a day of each other, which is one shopping trip split into several checkouts. Counting those would put the repeat rate at 3.0% instead of 2.1%. |
+| Bad review | A review score of 1 or 2 stars. |
+| Reviewed before arrival | The review was written on an earlier calendar day than the delivery (review dates carry no time of day). Olist asks for the review around the promised date, so this applies to 74% of late orders and under 1% of orders on time. |
 | Cohort | The month of a customer's first valid order. |
 
 ## Analysis window
