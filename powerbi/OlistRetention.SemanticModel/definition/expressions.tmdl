@@ -1,0 +1,6 @@
+/// Folder that holds this repository (the one with data\ and reports\). Change it in
+/// Transform data > Edit parameters if the repo lives somewhere else.
+expression DataFolder = "D:\data-analytics-1" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text
+

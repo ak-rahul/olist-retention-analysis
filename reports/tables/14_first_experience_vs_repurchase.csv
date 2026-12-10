@@ -1,0 +1,9 @@
+dimension,segment,customers,repeat_rate_pct
+first order late?,late,3672,3.19
+first order late?,on time,51560,4.08
+first review score,1 stars,5433,3.77
+first review score,2 stars,1761,3.58
+first review score,3 stars,4785,3.85
+first review score,4 stars,11018,3.61
+first review score,5 stars,31825,4.26
+first review score,no review,410,3.66

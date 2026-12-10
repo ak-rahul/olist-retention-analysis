@@ -1,0 +1,85 @@
+table dim_customer
+
+	column customer_unique_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column first_order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: first_order_id
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+	column customer_state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column first_order_late
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: first_order_late
+
+	column first_order_review
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: first_order_review
+
+	column first_order_delivery_days
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: first_order_delivery_days
+
+	column first_order_gmv
+		dataType: decimal
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: first_order_gmv
+
+	column n_orders
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: n_orders
+
+	column lifetime_gmv
+		dataType: decimal
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: lifetime_gmv
+
+	column first_purchase_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		summarizeBy: none
+		sourceColumn: first_purchase_ts
+
+	column last_purchase_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		summarizeBy: none
+		sourceColumn: last_purchase_ts
+
+	column is_repeat
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_repeat
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\data\marts\dim_customer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"customer_unique_id", type text}, {"first_order_id", type text}, {"cohort_month", type date}, {"customer_state", type text}, {"first_order_late", type logical}, {"first_order_review", Int64.Type}, {"first_order_delivery_days", type number}, {"first_order_gmv", Currency.Type}, {"n_orders", Int64.Type}, {"lifetime_gmv", Currency.Type}, {"first_purchase_ts", type datetime}, {"last_purchase_ts", type datetime}, {"is_repeat", type logical}}, "en-US")
+				in
+				    Typed
+

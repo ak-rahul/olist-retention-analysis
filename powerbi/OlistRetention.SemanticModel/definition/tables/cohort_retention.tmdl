@@ -1,0 +1,45 @@
+table cohort_retention
+
+	measure 'Retention %' = DIVIDE(SUM(cohort_retention[active_customers]), SUM(cohort_retention[cohort_customers]))
+		formatString: 0.0%
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+	column cohort_customers
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: cohort_customers
+
+	column months_since_first
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: months_since_first
+
+	column active_customers
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: active_customers
+
+	column retention_pct
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: retention_pct
+
+	partition cohort_retention = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\reports\tables\11_cohort_retention.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"cohort_month", type date}, {"cohort_customers", Int64.Type}, {"months_since_first", Int64.Type}, {"active_customers", Int64.Type}, {"retention_pct", type number}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,5 @@
+# Store text with LF line endings; shell scripts stay LF on checkout so they run on Linux and macOS.
+* text=auto
+*.sh text eol=lf
+*.png binary
+*.svg text

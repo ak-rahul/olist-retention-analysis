@@ -1,0 +1,22 @@
+[project]
+name = "olist-retention-analysis"
+version = "0.1.0"
+description = "Retention and delivery analysis of the Olist marketplace: SQL, statistics, a late-delivery model and a Power BI dashboard"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "statsmodels>=0.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

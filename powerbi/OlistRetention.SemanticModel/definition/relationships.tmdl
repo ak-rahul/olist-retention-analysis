@@ -1,0 +1,12 @@
+relationship orders_date
+	fromColumn: fct_orders.purchase_date
+	toColumn: Date.Date
+
+relationship orders_customer
+	fromColumn: fct_orders.customer_unique_id
+	toColumn: dim_customer.customer_unique_id
+
+relationship orders_seller
+	fromColumn: fct_orders.main_seller_id
+	toColumn: fct_seller.seller_id
+

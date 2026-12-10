@@ -1,0 +1,5 @@
+tier,sellers,orders,revenue,revenue_share_pct,avg_review,avg_late_rate_pct,avg_missed_ship_limit_pct,avg_days_to_ship
+A - top,113,8702.0,1125916.0,10.9,4.48,2.3,4.1,2.0
+B - good,203,26179.0,3844107.0,37.1,4.26,6.0,6.1,2.3
+C - watch,279,44129.0,4830838.0,46.6,3.91,7.2,11.5,3.1
+D - at risk,38,3863.0,571912.0,5.5,3.3,15.9,25.1,5.5

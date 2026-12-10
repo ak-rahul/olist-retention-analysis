@@ -1,0 +1,29 @@
+# Raw data comes from Kaggle (see README); the database and marts are rebuilt from it.
+data/raw/
+data/marts/
+data/*.duckdb
+data/*.duckdb.wal
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Power BI: local files inside the PBIP folders, and .pbix exports (they embed the data)
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+*.pbix
+*.pbix.bak
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets
+.env
+kaggle.json

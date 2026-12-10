@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "sellerScorecard",
+  "position": {
+    "x": 416,
+    "y": 412,
+    "z": 3000,
+    "width": 848,
+    "height": 292,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_seller"
+                    }
+                  },
+                  "Property": "seller_id"
+                }
+              },
+              "queryRef": "fct_seller.seller_id",
+              "nativeQueryRef": "seller_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_seller"
+                    }
+                  },
+                  "Property": "seller_state"
+                }
+              },
+              "queryRef": "fct_seller.seller_state",
+              "nativeQueryRef": "seller_state"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_seller"
+                    }
+                  },
+                  "Property": "n_orders"
+                }
+              },
+              "queryRef": "fct_seller.n_orders",
+              "nativeQueryRef": "n_orders"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_seller"
+                    }
+                  },
+                  "Property": "revenue"
+                }
+              },
+              "queryRef": "fct_seller.revenue",
+              "nativeQueryRef": "revenue"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_seller"
+                    }
+                  },
+                  "Property": "avg_review"
+                }
+              },
+              "queryRef": "fct_seller.avg_review",
+              "nativeQueryRef": "avg_review"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_seller"
+                    }
+                  },
+                  "Property": "late_rate"
+                }
+              },
+              "queryRef": "fct_seller.late_rate",
+              "nativeQueryRef": "late_rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_seller"
+                    }
+                  },
+                  "Property": "missed_ship_limit_rate"
+                }
+              },
+              "queryRef": "fct_seller.missed_ship_limit_rate",
+              "nativeQueryRef": "missed_ship_limit_rate"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fct_seller"
+                  }
+                },
+                "Property": "late_rate"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Seller scorecard (sorted by late rate)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
