@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="Olist Retention Analysis: why 97 of every 100 shoppers never buy again" width="100%">
+  <img src="docs/assets/banner.svg" alt="Olist Retention Analysis: why 97 of every 100 shoppers never buy again. 3.0% of customers buy a second time; late orders get 16 times the odds of a 1–2 star review; a checkout model flags 28% of late orders." width="100%">
 </p>
 
 <p align="center">
@@ -37,26 +37,6 @@ do the damage? And what should the business fix first?
 
 ## What the data says
 
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <h1>3.0%</h1>
-      of customers ever buy again<br>
-      <sub>they bring in 5.7% of GMV</sub>
-    </td>
-    <td align="center" width="33%">
-      <h1>16×</h1>
-      the odds of a 1–2 star review<br>when an order is late
-      <br><sub>logistic regression with controls</sub>
-    </td>
-    <td align="center" width="33%">
-      <h1>28%</h1>
-      of late orders flagged at checkout<br>by marking the riskiest 10%
-      <br><sub>2018 test period</sub>
-    </td>
-  </tr>
-</table>
-
 > **Late delivery breaks the rating, not the relationship.**
 > 62% of late orders get a 1–2 star review, against 9% of orders on time. Yet a late *first* order
 > does not measurably stop a customer from coming back, because almost no one comes back however
@@ -89,34 +69,27 @@ do the damage? And what should the business fix first?
 
 ## Can a late parcel be seen coming?
 
-A model scores every order at checkout, using only what is known at that moment: destination and
-origin state, distance, the promised delivery time, basket size and weight, the seller's past late
-rate, and how stretched the delivery network is that day (recent late rate, share of recent orders
-still in transit). [`src/late_model.py`](src/late_model.py) builds it on
-[`sql/ml/20_late_delivery_features.sql`](sql/ml/20_late_delivery_features.sql).
+A model scores every order at checkout, using only what is known at that moment: where the parcel
+goes, how far, how generous the promised date is, what is in the basket, the seller's record so far,
+and how stretched the delivery network is that day. It is trained on 2017 and tested once on 2018.
 
-- **Time-based splits only.** Models are compared on Oct–Dec 2017 after fitting on Jan–Sep 2017.
-  The chosen model is refitted on 2017 and scored once on Jan–Aug 2018.
-- **Chosen on validation: gradient-boosted trees** (PR-AUC 0.12 vs 0.09 for logistic regression).
-- **2018 test:** PR-AUC **0.17** against a base rate of 0.077. Flagging the riskiest 10% of orders
-  catches **28%** of late orders, and **21%** of flagged orders are late, 2.8 times the base rate.
-- **Where the signal lives:** where the parcel goes (state, distance), how generous the promise is,
-  and how much is already in transit. Lateness comes in waves (14–19% of orders in Feb–Mar 2018),
-  so the model is useful in bad months (PR-AUC 0.29–0.36) and weak in calm ones.
+- **Flag the riskiest 10%** of 2018 orders and you catch **28%** of late ones; **21%** of flagged
+  orders are late, 2.8 times the base rate.
+- **Lateness comes in waves**, up to 19% of orders in March 2018, and the model is at its best in
+  exactly those months.
 
 > [!NOTE]
-> **An honest caveat.** On the test period the simpler logistic regression did better (PR-AUC 0.22,
-> 32% of late orders caught); the trees fitted 2017 patterns too closely. The validation choice is
-> kept as made, rather than switched after seeing the test score. The network features were added
-> after a first test run showed the model had no view of the late waves; from then on, every choice
-> was made on the validation period.
+> The gradient-boosted trees were chosen on a validation period, but on the 2018 test the simpler
+> logistic regression did better (32% of late orders caught). The choice is kept as made rather than
+> switched after seeing the test score.
 
 ![Late-delivery model](reports/figures/05_late_model.png)
 
+Features, splits, full results and limits: [docs/late-delivery-model.md](docs/late-delivery-model.md).
+
 ## The dashboard
 
-A three-page Power BI report sits on a star schema with a Date table and DAX measures
-(Total GMV, AOV, repeat rate, late rate, bad-review rate, month-on-month growth).
+A three-page Power BI report on a star schema with a Date table and DAX measures.
 
 | Page | What it shows |
 |---|---|
@@ -124,104 +97,46 @@ A three-page Power BI report sits on a star schema with a Date table and DAX mea
 | **Customers and retention** | repeat rate, cohort retention matrix, RFM segments |
 | **Delivery and sellers** | late rate by state, bad reviews by days late, seller scorecard |
 
-It is saved as a Power BI project ([`powerbi/`](powerbi/)), so every measure and visual is plain
-text and reviewable in a diff. Open `powerbi/OlistRetention.pbip` in Power BI Desktop and press
-Refresh; [docs/powerbi.md](docs/powerbi.md) walks through it.
+It is saved as a Power BI project, so every measure and visual is plain text. Open
+`powerbi/OlistRetention.pbip` in Power BI Desktop and press Refresh;
+[docs/powerbi.md](docs/powerbi.md) has the model, the measures and the pages.
 
 ## How it is built
 
-```mermaid
-flowchart LR
-    A[9 raw CSVs<br>Kaggle] --> B[Staging<br>typed tables]
-    B --> C[Quality checks<br>keys, orphans, dates]
-    C --> D[(Star schema<br>DuckDB)]
-    D --> E[10 SQL analyses<br>cohorts, RFM, Pareto]
-    D --> F[Statistical tests<br>chi-square, logit]
-    D --> G[Late-delivery model<br>scikit-learn]
-    D --> H[Power BI<br>dashboard]
-    D --> I[pytest<br>14 checks]
-    E & F & G --> J[Executive memo]
-```
+<p align="center">
+  <img src="docs/assets/pipeline.svg" alt="Pipeline: 9 raw CSVs, staging, quality checks, DuckDB star schema; then SQL analyses, statistical tests, a late-delivery model, a Power BI dashboard and pytest checks; analyses, tests and model feed the executive memo." width="100%">
+</p>
 
-<details>
-<summary><b>Repository layout</b></summary>
-
-```
-sql/
-  01_staging.sql              load 9 raw CSVs into typed tables
-  02_quality_checks.sql       primary keys, orphan rows, impossible dates, payment mismatches
-  03_model.sql                fct_orders, dim_customer, fct_seller
-  analysis/
-    10_monthly_kpis.sql       GMV, AOV, new vs returning, MoM growth (window functions)
-    11_cohort_retention.sql   monthly retention by first-purchase cohort
-    12_repeat_purchase_summary.sql
-    13_late_delivery_vs_review.sql
-    14_first_experience_vs_repurchase.sql
-    15_delivery_by_state.sql  actual vs promised delivery days
-    16_seller_scorecard.sql   seller tiers with NTILE
-    17_category_pareto.sql    cumulative GMV share by category
-    18_rfm_segments.sql       recency / frequency / monetary segments
-    19_payments.sql           installments vs basket size
-  ml/
-    20_late_delivery_features.sql  checkout-time features for the late-delivery model
-src/
-  build_db.py                 runs staging, quality checks, model
-  run_analysis.py             runs every analysis query -> reports/tables/*.csv, exports Power BI marts
-  stats_tests.py              chi-square, two-proportion z-test, logistic regressions
-  make_charts.py              reports/figures/*.png
-  late_model.py               late-delivery model: validation, test, importance, figure
-tests/
-  test_pipeline.py            keys, joins, business rules, headline numbers, feature leakage
-reports/
-  executive_memo.md           findings and recommendations for a business reader
-  tables/                     every query result as CSV
-  figures/
-powerbi/
-  OlistRetention.pbip         Power BI project: open this in Power BI Desktop
-  OlistRetention.SemanticModel/  star schema, Date table, DAX measures (TMDL)
-  OlistRetention.Report/      3 pages: overview, retention, delivery and sellers (PBIR)
-docs/
-  powerbi.md                  how to open the dashboard, and how it is built
-```
-
-</details>
+<p align="center">
+  <a href="sql/"><b>sql/</b></a> staging, checks, model, analyses ·
+  <a href="src/"><b>src/</b></a> pipeline steps ·
+  <a href="tests/"><b>tests/</b></a> data tests ·
+  <a href="powerbi/"><b>powerbi/</b></a> dashboard ·
+  <a href="reports/"><b>reports/</b></a> memo, tables, figures
+</p>
 
 ## Run it yourself
 
 Needs [uv](https://docs.astral.sh/uv/) and a Kaggle API token (`~/.kaggle/kaggle.json`).
 
 ```bash
-kaggle datasets download -d olistbr/brazilian-ecommerce -p data/raw --unzip
 uv sync
-uv run python src/build_db.py       # database + data-quality report
-uv run python src/run_analysis.py   # all SQL analyses -> reports/tables/
-uv run python src/stats_tests.py    # hypothesis tests
-uv run python src/make_charts.py    # figures
-uv run python src/late_model.py     # late-delivery model
-uv run pytest                       # checks on the built database
+bash run_all.sh
 ```
 
-Or run the whole pipeline with `bash run_all.sh`.
+`run_all.sh` downloads the dataset if it is missing, builds the database, and runs every analysis,
+the statistical tests, the charts, the model and the tests.
 
-## Data notes
+## Documentation
 
-- **Source:** [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (CC BY-NC-SA 4.0). The data is not in this repository.
-- **Window:** Jan 2017 – Aug 2018. 2016 and Sep–Oct 2018 hold only a few hundred orders and are excluded.
-- **Customer:** `customer_unique_id`. In the raw data, `customer_id` changes with every order.
-- **Valid sale:** any order that is not canceled or unavailable and has at least one item.
-- **Late:** the delivery date falls after the estimated delivery date.
-- **Data quality:** findings such as 547 orders with more than one review and 610 products without a category are printed by `build_db.py` and handled in `03_model.sql`.
-
-## Roadmap
-
-- [x] SQL data model and quality checks
-- [x] Analysis queries, statistical tests, figures
-- [x] Executive memo
-- [x] Power BI dashboard ([powerbi/](powerbi/), [guide](docs/powerbi.md))
-- [ ] Dashboard screenshots added here
-- [x] Late-delivery model: predict at checkout which orders will be late
-- [x] Tests: keys, business rules, headline numbers, feature leakage
+| | |
+|---|---|
+| [Executive memo](reports/executive_memo.md) | findings and recommendations for a business reader |
+| [Late-delivery model](docs/late-delivery-model.md) | features, splits, results, limits |
+| [Power BI dashboard](docs/powerbi.md) | how to open it, model, measures, pages |
+| [Data notes](docs/data-notes.md) | source, definitions, data-quality findings |
+| [Project structure](docs/project-structure.md) | what every file does |
 
 ---
 
-<p align="center"><sub>Code under the <a href="LICENSE.md">MIT License</a> · data © Olist, CC BY-NC-SA 4.0</sub></p>
+<p align="center"><sub>Code under the <a href="LICENSE.md">MIT License</a> · data © Olist, CC BY-NC-SA 4.0, not included</sub></p>

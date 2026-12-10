@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" width="1280" height="460" role="img" aria-labelledby="pt pd">
+  <title id="pt">How the project is built</title>
+  <desc id="pd">Nine raw Kaggle CSVs are staged into typed tables, checked for quality and modelled into a DuckDB star schema. From the star schema come ten SQL analyses, statistical tests, a late-delivery model, a Power BI dashboard and 14 pytest checks. The analyses, tests and model feed the executive memo.</desc>
+  <style>
+    .node  { fill: #15303b; stroke: #2c5361; stroke-width: 1.5; }
+    .hub   { fill: #1b3a45; stroke: #f4a63a; stroke-width: 2; }
+    .name  { fill: #f3efe6; font: 600 17px 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .sub   { fill: #7f9daa; font: 13px 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .num   { fill: #f4a63a; font: 600 12px 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 1.5px; }
+    .rail  { fill: none; stroke: #2c5361; stroke-width: 2; }
+    .flow  { fill: none; stroke: #f4a63a; stroke-width: 2; stroke-linecap: round;
+             stroke-dasharray: 3 13; animation: flow 1.1s linear infinite; }
+    .glow  { fill: #f4a63a; opacity: 0.12; animation: pulse 2.8s ease-in-out infinite; }
+    @keyframes flow  { to { stroke-dashoffset: -32; } }
+    @keyframes pulse { 0%, 100% { opacity: 0.06; } 50% { opacity: 0.2; } }
+    @media (prefers-reduced-motion: reduce) { .flow, .glow { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1b24"/>
+      <stop offset="1" stop-color="#14303a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="460" fill="url(#pbg)"/>
+  <text x="40" y="48" class="num" style="font-size:14px; letter-spacing:3.5px;">HOW IT IS BUILT</text>
+
+  <!-- rails (static) and flows (animated) -->
+  <g>
+    <path class="rail" d="M180 260 H226 M366 260 H412 M562 260 H608"/>
+    <path class="rail" d="M778 260 C812 260 812 112 846 112 M778 260 C812 260 812 186 846 186 M778 260 H846 M778 260 C812 260 812 334 846 334 M778 260 C812 260 812 408 846 408"/>
+    <path class="rail" d="M1056 112 C1083 112 1083 186 1110 186 M1056 186 H1110 M1056 260 C1083 260 1083 186 1110 186"/>
+    <path class="flow" d="M180 260 H226 M366 260 H412 M562 260 H608"/>
+    <path class="flow" d="M778 260 C812 260 812 112 846 112 M778 260 C812 260 812 186 846 186 M778 260 H846 M778 260 C812 260 812 334 846 334 M778 260 C812 260 812 408 846 408"/>
+    <path class="flow" d="M1056 112 C1083 112 1083 186 1110 186 M1056 186 H1110 M1056 260 C1083 260 1083 186 1110 186"/>
+  </g>
+
+  <!-- 1-4: the build chain -->
+  <g>
+    <rect class="node" x="40" y="222" width="140" height="76" rx="10"/>
+    <text x="56" y="246" class="num">01</text>
+    <text x="56" y="268" class="name">Raw data</text>
+    <text x="56" y="287" class="sub">9 CSVs, Kaggle</text>
+
+    <rect class="node" x="226" y="222" width="140" height="76" rx="10"/>
+    <text x="242" y="246" class="num">02</text>
+    <text x="242" y="268" class="name">Staging</text>
+    <text x="242" y="287" class="sub">typed tables</text>
+
+    <rect class="node" x="412" y="222" width="150" height="76" rx="10"/>
+    <text x="428" y="246" class="num">03</text>
+    <text x="428" y="268" class="name">Quality checks</text>
+    <text x="428" y="287" class="sub">keys, orphans, dates</text>
+
+    <rect class="glow" x="598" y="206" width="190" height="112" rx="18"/>
+    <rect class="hub" x="608" y="216" width="170" height="92" rx="10"/>
+    <text x="624" y="243" class="num">04</text>
+    <text x="624" y="266" class="name">Star schema</text>
+    <text x="624" y="285" class="sub">DuckDB · 1 fact table,</text>
+    <text x="624" y="301" class="sub">2 dimensions</text>
+  </g>
+
+  <!-- 5: what comes out of the star schema -->
+  <g>
+    <rect class="node" x="846" y="84" width="210" height="56" rx="10"/>
+    <text x="862" y="108" class="name">SQL analyses</text>
+    <text x="862" y="127" class="sub">10 queries: cohorts, RFM, Pareto</text>
+
+    <rect class="node" x="846" y="158" width="210" height="56" rx="10"/>
+    <text x="862" y="182" class="name">Statistical tests</text>
+    <text x="862" y="201" class="sub">chi-square, z-test, logit</text>
+
+    <rect class="node" x="846" y="232" width="210" height="56" rx="10"/>
+    <text x="862" y="256" class="name">Late-delivery model</text>
+    <text x="862" y="275" class="sub">scikit-learn, time-based test</text>
+
+    <rect class="node" x="846" y="306" width="210" height="56" rx="10"/>
+    <text x="862" y="330" class="name">Power BI dashboard</text>
+    <text x="862" y="349" class="sub">3 pages, DAX measures</text>
+
+    <rect class="node" x="846" y="380" width="210" height="56" rx="10"/>
+    <text x="862" y="404" class="name">pytest</text>
+    <text x="862" y="423" class="sub">14 checks, incl. leakage</text>
+  </g>
+
+  <!-- 6: the memo -->
+  <g>
+    <rect class="hub" x="1110" y="148" width="140" height="76" rx="10"/>
+    <text x="1126" y="172" class="num">06</text>
+    <text x="1126" y="194" class="name">Executive</text>
+    <text x="1126" y="213" class="name">memo</text>
+  </g>
+  <text x="866" y="66" class="num">05 · OUTPUTS</text>
+
+  <text x="40" y="420" class="sub">One command rebuilds everything:</text>
+  <text x="40" y="442" style="fill:#f3efe6; font: 15px Consolas, 'Courier New', monospace;">bash run_all.sh</text>
+</svg>
