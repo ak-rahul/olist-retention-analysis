@@ -3,16 +3,6 @@
 </p>
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.12%2B-1d3b47?style=flat-square&logo=python&logoColor=f4a63a">
-  <img alt="DuckDB" src="https://img.shields.io/badge/SQL-DuckDB-1d3b47?style=flat-square&logo=duckdb&logoColor=f4a63a">
-  <img alt="scikit-learn" src="https://img.shields.io/badge/ML-scikit--learn-1d3b47?style=flat-square&logo=scikitlearn&logoColor=f4a63a">
-  <img alt="statsmodels" src="https://img.shields.io/badge/stats-statsmodels-1d3b47?style=flat-square">
-  <img alt="Power BI" src="https://img.shields.io/badge/dashboard-Power%20BI-1d3b47?style=flat-square&logo=powerbi&logoColor=f4a63a">
-  <img alt="pytest" src="https://img.shields.io/badge/tests-14%20passing-1d3b47?style=flat-square&logo=pytest&logoColor=f4a63a">
-  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-1d3b47?style=flat-square">
-</p>
-
-<p align="center">
   <b>A retention and delivery study of a Brazilian e-commerce marketplace</b><br>
   <sub>97,905 orders · 94,703 customers · Jan 2017 – Aug 2018 · <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist public dataset</a></sub>
 </p>
