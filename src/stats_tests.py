@@ -11,7 +11,13 @@
 2. Does a late first order lower the chance that the customer ever buys again?
    A repeat is another order 24+ hours after the first (dim_customer.is_repeat).
    - two-proportion z-test
-   - logistic regression with state, cohort month and first-order value as controls
+   - logistic regression with state, cohort month and first-order value as controls.
+     The first review is left out of this model: a late order is a main cause of a bad
+     review, so controlling for the review would hide part of the effect of lateness.
+   - a second regression for the first review itself, with lateness as a control
+     (lateness comes before the review, so it is a confounder there, not a mediator).
+   Sample: first orders before 2018-03 with a review and a positive value, so it is a little
+   smaller than sql/analysis/14_first_experience_vs_repurchase.sql, which keeps unreviewed ones.
 3. A rough revenue-at-risk estimate from (2).
 
 Usage:
@@ -58,7 +64,7 @@ def group_small_states(df: pd.DataFrame, min_rows: int = 300) -> pd.DataFrame:
     return df
 
 
-def test_late_vs_review(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+def analyse_late_vs_review(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     df = con.execute("""
         SELECT is_late::INTEGER AS late, is_bad_review::INTEGER AS bad_review,
                n_items, (n_sellers > 1)::INTEGER AS multi_seller,
@@ -99,7 +105,7 @@ def test_late_vs_review(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     return pd.concat(out)
 
 
-def test_first_order_vs_repeat(con: duckdb.DuckDBPyConnection) -> tuple[pd.DataFrame, dict]:
+def analyse_first_order_vs_repeat(con: duckdb.DuckDBPyConnection) -> tuple[pd.DataFrame, dict]:
     df = con.execute("""
         SELECT is_repeat::INTEGER AS repeat, first_order_late::INTEGER AS first_late,
                (first_order_review <= 2)::INTEGER AS first_bad_review,
@@ -122,14 +128,21 @@ def test_first_order_vs_repeat(con: duckdb.DuckDBPyConnection) -> tuple[pd.DataF
     z, p = proportions_ztest(count=grp["sum"].values, nobs=grp["count"].values)
     print(f"two-proportion z = {z:.2f}, p = {p:.4f}")
 
-    model = smf.logit(
-        "repeat ~ first_late + first_bad_review + log_first_gmv + C(customer_state) + C(cohort)",
-        data=df,
-    ).fit(disp=False, maxiter=500)
-    ors = odds_ratio_table(model, ["first_late", "first_bad_review", "log_first_gmv"])
-    print("Logistic regression (controls: state, cohort month):")
-    print(ors.to_string(index=False, float_format=lambda x: f"{x:.3g}"))
-    ors.insert(0, "model", "repeat_purchase")
+    controls = " + log_first_gmv + C(customer_state) + C(cohort)"
+    out = []
+    for label, formula, terms in [
+        ("repeat_purchase", "repeat ~ first_late" + controls, ["first_late", "log_first_gmv"]),
+        ("repeat_purchase_review", "repeat ~ first_bad_review + first_late" + controls,
+         ["first_bad_review"]),
+    ]:
+        model = smf.logit(formula, data=df).fit(disp=False, maxiter=500)
+        ors = odds_ratio_table(model, terms)
+        print(f"Logistic regression, {label} (controls: first-order value, state, cohort month"
+              f"{', first order late' if 'first_bad_review' in formula else ''}):")
+        print(ors.to_string(index=False, float_format=lambda x: f"{x:.3g}"))
+        ors.insert(0, "model", label)
+        out.append(ors)
+    ors = pd.concat(out)
 
     # Revenue at risk: customers whose first order was late, had they come back
     # at the on-time rate, spending what an average repeater spends after the first order.
@@ -154,9 +167,13 @@ def test_first_order_vs_repeat(con: duckdb.DuckDBPyConnection) -> tuple[pd.DataF
 
 
 def main() -> int:
+    if not DB.exists():
+        print("Database not found. Run: uv run python src/build_db.py")
+        return 1
+
     con = duckdb.connect(str(DB), read_only=True)
-    ors1 = test_late_vs_review(con)
-    ors2, risk = test_first_order_vs_repeat(con)
+    ors1 = analyse_late_vs_review(con)
+    ors2, risk = analyse_first_order_vs_repeat(con)
     con.close()
 
     OUT.mkdir(parents=True, exist_ok=True)

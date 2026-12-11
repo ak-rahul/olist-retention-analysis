@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="Olist Retention Analysis: why 98 of every 100 shoppers never buy again. 2.1% of customers buy again a day or more later; judged after the parcel arrives, late orders get 3.5 times the odds of a 1–2 star review; a checkout model flags 28% of late orders." width="100%">
+  <img src="docs/assets/banner.svg" alt="Olist Retention Analysis: why 98 of every 100 shoppers never buy again. 2.1% of customers buy again a day or more later; judged after the parcel arrives, late orders get 3.4 times the odds of a 1–2 star review; a checkout model flags 28% of late orders." width="100%">
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@ do the damage? And what should the business fix first?
 > 62% of late orders get a 1–2 star review, against 9% of orders on time. But three in four late
 > orders are reviewed *before the parcel arrives*, because Olist asks for the review around the
 > promised date. Judged after arrival, a late order still gets a bad review 25% of the time, with
-> 3.5 times the odds. A late *first* order does not measurably stop a customer from coming back,
+> 3.4 times the odds. A late *first* order does not measurably stop a customer from coming back,
 > because almost no one comes back however their first order went. The business needs separate
 > fixes: ask for the review after delivery, fix delivery and sellers where they fail, and run a
 > retention programme to earn the second order.
@@ -44,8 +44,8 @@ do the damage? And what should the business fix first?
 | Repeat customers (another order 24+ hours after the first) | **2.1%** of 94,703 customers; **4.2%** of GMV |
 | Late orders with a 1–2 star review | **62%**, against **9%** for orders on time |
 | Late orders reviewed before the parcel arrived | **74%** (on-time orders: under 1%) |
-| Same comparison, reviews written after arrival only | **25%** against **9%**; odds ratio **3.5** (95% CI 3.1–3.9), with controls |
-| Effect of a late *first* order on buying again, after controls | not significant (OR 0.90, 95% CI 0.70–1.17, p = 0.45) |
+| Same comparison, reviews written after arrival only | **25%** against **9%**; odds ratio **3.4** (95% CI 3.1–3.9), with controls |
+| Effect of a late *first* order on buying again, after controls | not significant (OR 0.82, 95% CI 0.64–1.04, p = 0.11) |
 | Late-delivery rate, worst state vs São Paulo | AL **21.5%**, SP **4.5%** |
 | At-risk sellers (27) | late on **16%** of orders; miss the ship-by date on **31%** |
 | Late orders caught at checkout by flagging the riskiest 10% (2018 test) | **28%**, with **21%** of flagged orders late (base rate 7.7%) |
@@ -69,8 +69,9 @@ and how stretched the delivery network is that day. It is trained on 2017 and te
 
 - **Flag the riskiest 10%** of 2018 orders and you catch **28%** of late ones; **21%** of flagged
   orders are late, 2.8 times the base rate.
-- **Lateness comes in waves**, up to 19% of orders in March 2018, and the model is at its best in
-  exactly those months.
+- **Lateness comes in waves**, up to 19% of orders in March 2018. The model's edge over a random
+  guess is about the same in bad months as in calm ones (2–3 times), so in a wave the same review
+  effort finds many more late orders. In August 2018 it was no better than random.
 
 > [!NOTE]
 > The gradient-boosted trees were chosen on a validation period, but on the 2018 test the simpler

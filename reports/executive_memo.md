@@ -7,8 +7,8 @@
 ## The short version
 
 1. **Almost nobody comes back.** Only **2.1%** of customers place another order a day or more after their first, and those repeat customers bring only **4.2%** of GMV. Growth comes almost entirely from new customers. Orders placed within 24 hours of the first count as the same shopping trip, not as a return: about 30% of customers with two or more orders placed them that close together.
-2. **Late delivery hurts reviews, and the timing of the review request makes it look worse.** A late order gets a 1–2 star review **62%** of the time, against **9%** for orders on time. But Olist asks for the review around the promised date, so **74%** of late orders were reviewed while the parcel was still on its way. Among reviews written after the parcel arrived, late orders get a bad review **25%** of the time against **9%**. After controls, that is **3.5 times the odds**. Lateness matters even once the parcel arrives, but most of the damage is done by customers rating an order they have not received.
-3. **Late delivery does not explain the low repeat rate.** Customers whose first order was late came back less often (2.0% against 2.9%, p = 0.002). Once state and cohort are controlled for, the difference is no longer significant (odds ratio 0.90, 95% CI 0.70–1.17, p = 0.45). Even if the whole raw gap were caused by lateness, it would cost about 31 repeat customers in 14 months. The low repeat rate is structural, so it needs its own fix.
+2. **Late delivery hurts reviews, and the timing of the review request makes it look worse.** A late order gets a 1–2 star review **62%** of the time, against **9%** for orders on time. But Olist asks for the review around the promised date, so **74%** of late orders were reviewed while the parcel was still on its way. Among reviews written after the parcel arrived, late orders get a bad review **25%** of the time against **9%**. After controls, that is **3.4 times the odds**. Lateness matters even once the parcel arrives, but most of the damage is done by customers rating an order they have not received.
+3. **Late delivery does not explain the low repeat rate.** Customers whose first order was late came back less often (2.0% against 2.9%, p = 0.002). Once first-order value, state and cohort are controlled for, the difference is no longer significant (odds ratio 0.82, 95% CI 0.64–1.04, p = 0.11). The first review is deliberately not a control here, because a late order is one of the main causes of a bad review. Even if the whole raw gap were caused by lateness, it would cost about 31 repeat customers in 14 months. The low repeat rate is structural, so it needs its own fix.
 4. **Delivery failures are concentrated.** They cluster in time (the late rate hit **12%** in Nov 2017 and **19%** in Mar 2018, against a usual 3–6%), in place (north-east states such as AL at **21.5%**, against SP at **4.5%**) and in a few sellers.
 
 ## Findings
@@ -32,12 +32,12 @@ Sellers with 30+ orders were grouped into tiers by review score and late rate. E
 The 27 at-risk sellers miss their shipping deadline on almost one order in three, and take almost four times as long as top sellers to hand parcels to the carrier.
 
 ### Customers
-- A bad first review goes with a lower chance of coming back (odds ratio 0.83, 95% CI 0.69–0.99, p = 0.04). A late first order does not, once state and cohort are controlled for.
+- A bad first review goes with a lower chance of coming back (odds ratio 0.83, 95% CI 0.69–0.99, p = 0.04, with lateness among the controls). A late first order does not, once first-order value, state and cohort are controlled for.
 - 21,513 customers (23%) are **lost, high-value** one-time buyers: they spent BRL 300 on average and have not bought in almost a year.
 - Installment buyers (7+ installments) spend BRL 335 per order, against BRL 101 for single-payment card orders.
 
 ### Can late orders be flagged at checkout?
-Partly. A model using only checkout-time information (destination, distance, promised days, seller record, how many recent orders are still in transit) was tested on Jan–Aug 2018. If operations reviews the riskiest **10%** of orders, it finds **28%** of the late ones, and about **1 in 5** flagged orders is late, against 1 in 13 at random. It works best in the bad months (Feb–Mar 2018), which is when it is needed.
+Partly. A model using only checkout-time information (destination, distance, promised days, seller record, how many recent orders are still in transit) was tested on Jan–Aug 2018. If operations reviews the riskiest **10%** of orders, it finds **28%** of the late ones, and about **1 in 5** flagged orders is late, against 1 in 13 at random. Its edge over a random guess is about the same in bad months as in calm ones (2–3 times), so in the late waves of Feb–Mar 2018 the same review effort finds many more late orders. In Aug 2018 it was no better than random.
 
 ## Recommendations
 

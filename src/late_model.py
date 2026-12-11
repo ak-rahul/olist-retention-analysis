@@ -160,6 +160,8 @@ def main() -> int:
             "late_rate": g["is_late"].mean(),
             "pr_auc": average_precision_score(g["is_late"], g["score"]),
             "roc_auc": roc_auc_score(g["is_late"], g["score"]),
+            # PR-AUC rises with the late rate on its own; lift over a random guess compares months fairly.
+            "pr_auc_lift": average_precision_score(g["is_late"], g["score"]) / g["is_late"].mean(),
         }), include_groups=False)
         .reset_index(names="month")
     )

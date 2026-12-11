@@ -93,6 +93,17 @@ def test_late_flag_exists_only_for_delivered_orders(con):
         WHERE (is_late IS NULL) <> (NOT is_delivered)""") == 0
 
 
+def test_customer_order_seq_counts_valid_sales_only(con):
+    assert scalar(con, "SELECT count(*) FROM fct_orders WHERE NOT is_valid_sale AND customer_order_seq IS NOT NULL") == 0
+    assert scalar(con, """
+        SELECT count(*) FROM fct_orders f JOIN dim_customer d ON f.order_id = d.first_order_id
+        WHERE f.customer_order_seq IS DISTINCT FROM 1""") == 0
+    assert scalar(con, """
+        SELECT count(*) FROM dim_customer d
+        WHERE n_orders <> (SELECT max(customer_order_seq) FROM fct_orders f
+                           WHERE f.customer_unique_id = d.customer_unique_id)""") == 0
+
+
 def test_gmv_is_items_plus_freight(con):
     assert scalar(con, """
         SELECT count(*) FROM fct_orders

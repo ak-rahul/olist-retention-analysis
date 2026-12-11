@@ -70,8 +70,8 @@ SELECT
     r.review_score,
     r.has_comment,
     r.review_score <= 2                                             AS is_bad_review,
-    -- Customer sequence
-    row_number() OVER (PARTITION BY c.customer_unique_id ORDER BY o.order_purchase_ts, o.order_id) AS customer_order_seq,
+    -- Customer sequence: placeholder, numbered over valid sales only by the UPDATE below
+    NULL::BIGINT                                                    AS customer_order_seq,
     -- Olist asks for the review around the promised date, so for many late orders the
     -- review is written while the parcel is still on its way. Compared by calendar date
     -- because review_creation_ts carries no time of day.
@@ -82,6 +82,19 @@ JOIN customers c USING (customer_id)
 LEFT JOIN stg_order_items_agg i USING (order_id)
 LEFT JOIN stg_order_payments_agg pay USING (order_id)
 LEFT JOIN stg_order_review r USING (order_id);
+
+-- Number each customer's valid sales 1, 2, 3 ... so that a canceled or out-of-window order
+-- placed before the first valid one does not push it to 2. Invalid orders stay NULL.
+UPDATE fct_orders f
+SET customer_order_seq = s.seq
+FROM (
+    SELECT order_id,
+           row_number() OVER (PARTITION BY customer_unique_id
+                              ORDER BY order_purchase_ts, order_id) AS seq
+    FROM fct_orders
+    WHERE is_valid_sale
+) s
+WHERE f.order_id = s.order_id;
 
 CREATE OR REPLACE TABLE dim_customer AS
 WITH valid AS (

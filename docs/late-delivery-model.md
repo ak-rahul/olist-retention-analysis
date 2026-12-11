@@ -74,18 +74,22 @@ see the late waves of early 2018; every choice after that was made on validation
 
 ## Lateness comes in waves
 
-| Month (2018) | Orders | Late rate | PR-AUC |
-|---|---|---|---|
-| Jan | 7,069 | 5.7% | 0.12 |
-| Feb | 6,555 | 14.1% | 0.29 |
-| Mar | 7,003 | 19.0% | 0.36 |
-| Apr | 6,798 | 4.5% | 0.13 |
-| May | 6,749 | 6.6% | 0.11 |
-| Jun | 6,096 | 1.2% | 0.03 |
-| Jul | 6,156 | 3.4% | 0.06 |
-| Aug | 6,351 | 6.2% | 0.06 |
+| Month (2018) | Orders | Late rate | PR-AUC | Lift (PR-AUC ÷ late rate) | ROC-AUC |
+|---|---|---|---|---|---|
+| Jan | 7,069 | 5.7% | 0.12 | 2.1 | 0.68 |
+| Feb | 6,555 | 14.1% | 0.29 | 2.0 | 0.71 |
+| Mar | 7,003 | 19.0% | 0.36 | 1.9 | 0.69 |
+| Apr | 6,798 | 4.5% | 0.13 | 3.0 | 0.73 |
+| May | 6,749 | 6.6% | 0.11 | 1.7 | 0.66 |
+| Jun | 6,096 | 1.2% | 0.03 | 2.7 | 0.69 |
+| Jul | 6,156 | 3.4% | 0.06 | 1.8 | 0.63 |
+| Aug | 6,351 | 6.2% | 0.06 | 1.0 | 0.51 |
 
-The model is most useful when it matters most, in the bad months, and close to useless in calm ones.
+PR-AUC rises with the late rate on its own, so the high February and March values say more about
+how many orders were late than about the model. Against a random guess (lift) and by ROC-AUC, the
+model ranks orders about as well in bad months as in calm ones. What changes in a wave is the
+payoff: with two or three times as many late orders, the same top 10% review finds far more of
+them. In August 2018 the model did no better than random.
 
 ## What drives the score
 

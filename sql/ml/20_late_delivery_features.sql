@@ -121,7 +121,6 @@ SELECT
         + cos(radians(gc.lat)) * cos(radians(gs.lat)) * pow(sin(radians(gs.lng - gc.lng) / 2), 2)
     ))                                                            AS distance_km,
     -- when
-    month(b.order_purchase_ts)                                    AS purchase_month_of_year,
     dayofweek(b.order_purchase_ts)                                AS purchase_dow,
     hour(b.order_purchase_ts)                                     AS purchase_hour,
     -- the promise shown at checkout

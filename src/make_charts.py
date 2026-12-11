@@ -183,7 +183,7 @@ def fig_states(df: pd.DataFrame) -> None:
     ax.set_xlabel("Delivered orders that arrived late (%)   ·   label: late rate · median delivery days")
     ax.set_xlim(0, df["late_rate_pct"].max() * 1.35)
     ax.grid(axis="y", visible=False)
-    ax.set_title("North-east states get late orders 3-5x as often as Sao Paulo\n"
+    ax.set_title("The worst north-east states get late orders 3-5x as often as Sao Paulo\n"
                  "Late-delivery rate by customer state (states with 100+ orders)", fontsize=11)
     save(fig, "04_late_rate_by_state.png")
 

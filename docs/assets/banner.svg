@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="t d">
   <title id="t">Olist Retention Analysis</title>
-  <desc id="d">Olist Retention Analysis: why 98 of every 100 Olist shoppers never buy again. 2.1% of customers buy again a day or more later; judged after the parcel arrives, late orders get 3.5 times the odds of a 1–2 star review; a checkout model flags 28% of late orders. A grid of 100 dots with 2 lit, one for each customer who comes back.</desc>
+  <desc id="d">Olist Retention Analysis: why 98 of every 100 Olist shoppers never buy again. 2.1% of customers buy again a day or more later; judged after the parcel arrives, late orders get 3.4 times the odds of a 1–2 star review; a checkout model flags 28% of late orders. A grid of 100 dots with 2 lit, one for each customer who comes back.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0d1b24"/>
@@ -33,7 +33,7 @@
     <text x="80" y="318" fill="#f3efe6" font-size="34" font-weight="600">2.1%</text>
     <text x="80" y="342" fill="#7f9daa" font-size="13.5">customers who buy a second time</text>
     <line x1="300" y1="290" x2="300" y2="346" stroke="#24434f" stroke-width="1"/>
-    <text x="324" y="318" fill="#f3efe6" font-size="34" font-weight="600">3.5×</text>
+    <text x="324" y="318" fill="#f3efe6" font-size="34" font-weight="600">3.4×</text>
     <text x="324" y="342" fill="#7f9daa" font-size="13.5">bad-review odds if late</text>
     <line x1="548" y1="290" x2="548" y2="346" stroke="#24434f" stroke-width="1"/>
     <text x="572" y="318" fill="#f3efe6" font-size="34" font-weight="600">28%</text>

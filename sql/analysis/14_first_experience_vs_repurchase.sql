@@ -3,6 +3,8 @@
 -- a bad first review, come back less often?
 -- Restricted to first orders before 2018-03 so every customer had at least
 -- six months to buy again.
+-- Customers whose first order has no review are kept here (segment 'no review'), so the
+-- counts are a little larger than in src/stats_tests.py, whose regressions need a review.
 
 WITH eligible AS (
     SELECT *
